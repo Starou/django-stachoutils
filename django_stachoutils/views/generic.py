@@ -1,4 +1,3 @@
-from builtins import str as text
 from urllib.parse import unquote
 
 from django.contrib import admin, messages
@@ -395,7 +394,7 @@ class Filter:
     def __init__(self, instance, attr, filter_string, test, current_filters):
         if instance:
             self.instance = instance
-            self.label = text(instance)
+            self.label = str(instance)
             self.value = str(instance.pk)
         self.current_filters = current_filters
         self.key = '%s__%s' % (filter_string, test)

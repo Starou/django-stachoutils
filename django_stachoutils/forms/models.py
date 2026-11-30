@@ -3,7 +3,6 @@ from django.forms.models import ModelFormMetaclass
 from django.utils.encoding import force_str
 from django.utils.html import conditional_escape
 from django.utils.safestring import mark_safe
-from future.utils import with_metaclass
 
 # http://djangosnippets.org/snippets/2248/
 
@@ -22,7 +21,7 @@ class ModelFormMetaclass(ModelFormMetaclass):
         return new_class
 
 
-class ModelForm(with_metaclass(ModelFormMetaclass, forms.ModelForm)):
+class ModelForm(forms.ModelForm, metaclass=ModelFormMetaclass):
     """
     Add to ModelForm the ability to declare inline formsets.
 

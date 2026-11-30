@@ -1,5 +1,4 @@
 from django.db.models import Aggregate, IntegerField
-from past.builtins import basestring
 
 
 class SumExtra(Aggregate):
@@ -12,7 +11,7 @@ class SumCase(Aggregate):
     template = '%(function)s(CASE %(case_expression)s WHEN %(when)s THEN %(expressions)s ELSE 0 END)'
 
     def __init__(self, expression, **extra):
-        if isinstance(extra['when'], basestring):
+        if isinstance(extra['when'], str):
             extra['when'] = "'%s'" % extra['when']
         if extra['when'] is None:
             extra['when'] = True
@@ -24,7 +23,7 @@ class CountCase(Aggregate):
     template = '%(function)s(CASE %(expressions)s WHEN %(when)s THEN 1 ELSE null END)'
 
     def __init__(self, expression, **extra):
-        if isinstance(extra['when'], basestring):
+        if isinstance(extra['when'], str):
             quote = extra.get('quote', "'")
             extra['when'] = '(%s%s%s)' % (quote, extra['when'], quote)
         # Pas de cas d'utilisation. A vérifier car réécriture pour Django-1.8.
@@ -39,7 +38,7 @@ class CountCase2(Aggregate):
     template = '%(function)s(CASE WHEN %(when)s THEN 1 ELSE null END)'
 
     def __init__(self, expression, **extra):
-        if isinstance(extra['when'], basestring):
+        if isinstance(extra['when'], str):
             quote = extra.get('quote', "'")
             extra['when'] = '(%s%s%s)' % (quote, extra['when'], quote)
         super().__init__(expression, output_field=IntegerField(), **extra)

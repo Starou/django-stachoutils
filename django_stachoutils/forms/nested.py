@@ -1,7 +1,6 @@
 from django import forms
 from django.forms.models import ModelFormMetaclass
 from django.shortcuts import get_object_or_404
-from future.utils import with_metaclass
 
 NESTED_NON_FIELD_ERRORS = '__nested__'
 
@@ -22,7 +21,7 @@ class NestedModelFormMetaclass(ModelFormMetaclass):
         return new_class
 
 
-class NestedModelForm(with_metaclass(NestedModelFormMetaclass, forms.ModelForm)):
+class NestedModelForm(forms.ModelForm, metaclass=NestedModelFormMetaclass):
     def __init__(self, *args, **kwargs):
         self.forms = []
         self.nested_form = None
