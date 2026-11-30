@@ -23,7 +23,7 @@ def check_file_integrity(view_func):
     def new_func(file_path, *args, **kwargs):
         delay, attempts = 0.7, 0
         digest1, digest2 = None, None
-        logger = kwargs.get('logger', None)
+        logger = kwargs.get('logger')
 
         with open(file_path, 'rb') as f:
             digest2 = hexdigest_file(f)
