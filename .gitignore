@@ -2,6 +2,7 @@ build
 dist
 tests/.coverage
 tests/coverage-report
+tests/coverage.lcov
 *.pyc
 *.pyo
 *.sqlite

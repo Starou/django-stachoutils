@@ -46,6 +46,6 @@ There is a demo project you can run (login: ``super:user``):
 
 ::
 
-    cd tests/django_project
+    cd tests/projects/django_project
     export PYTHONPATH=../../..:${PYTHONPATH}
     python manage.py runserver
