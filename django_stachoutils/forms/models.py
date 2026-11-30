@@ -110,7 +110,7 @@ class ModelForm(with_metaclass(ModelFormMetaclass, forms.ModelForm)):
             return True
         else:
             for fset in self.inlineformsets.values():
-                for i in range(0, fset.total_form_count()):
+                for i in range(fset.total_form_count()):
                     form = fset.forms[i]
                     if form.has_changed():
                         return True
@@ -127,7 +127,7 @@ class ModelForm(with_metaclass(ModelFormMetaclass, forms.ModelForm)):
         for key, fset in self.inlineformsets.items():
             if any(fset.errors):
                 self._errors['_%s' % fset.prefix] = fset.non_form_errors()
-            for i in range(0, fset.total_form_count()):
+            for i in range(fset.total_form_count()):
                 f = fset.forms[i]
                 if not f.has_changed():
                     continue

@@ -84,11 +84,11 @@ def _pagination(page, current_pagination, paginates_by=[], get_params={}):
         else:
             page_range = []
             if page.number > (ON_EACH_SIDE + ON_ENDS):
-                page_range.extend(range(0, ON_EACH_SIDE - 1))
+                page_range.extend(range(ON_EACH_SIDE - 1))
                 page_range.append(DOT)
                 page_range.extend(range(page.number - ON_EACH_SIDE, page.number + 1))
             else:
-                page_range.extend(range(0, page.number + 1))
+                page_range.extend(range(page.number + 1))
             if page.number < (paginator.num_pages - ON_EACH_SIDE - ON_ENDS - 1):
                 page_range.extend(range(page.number + 1, page.number + ON_EACH_SIDE + 1))
                 page_range.append(DOT)

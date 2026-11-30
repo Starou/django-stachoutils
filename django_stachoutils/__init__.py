@@ -95,7 +95,7 @@ def int_to_roman(number):
 
 
 # Inspired by http://stackoverflow.com/questions/92438/stripping-non-printable-characters-from-a-string-in-python
-non_printable_re = re.compile('[%s]' % re.escape(''.join(map(chr, list(range(0, 9)) + list(range(11, 13)) + list(range(14, 32)) + list(range(127, 160))))))
+non_printable_re = re.compile('[%s]' % re.escape(''.join(map(chr, list(range(9)) + list(range(11, 13)) + list(range(14, 32)) + list(range(127, 160))))))
 
 
 def filter_non_printable(txt):
