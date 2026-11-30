@@ -302,16 +302,16 @@ def get_filter(model, current_filters, filter_params):
 
     def get_displayed_choices(FilterKlass, choices, current_filters, filter_test,
                               filter_key, model, attrib):
+        def as_choice(f):
+            return f.url, f.label, f.is_selected
+
         displayed_choices = [
-            (lambda f=FilterKlass(o, attrib, filter_key, filter_test, current_filters): (
-                f.url, f.label, f.is_selected))()
+            as_choice(FilterKlass(o, attrib, filter_key, filter_test, current_filters))
             for o in choices
         ]
-        displayed_choices.insert(0, (lambda f=FilterAll(attrib, filter_key, filter_test, current_filters): (
-            f.url, f.label, f.is_selected))())
+        displayed_choices.insert(0, as_choice(FilterAll(attrib, filter_key, filter_test, current_filters)))
         if empty_choice:
-            displayed_choices.append((lambda f=FilterNone(model, attrib, filter_key, filter_test, current_filters): (
-                f.url, f.label, f.is_selected))())
+            displayed_choices.append(as_choice(FilterNone(model, attrib, filter_key, filter_test, current_filters)))
 
         return displayed_choices
 
