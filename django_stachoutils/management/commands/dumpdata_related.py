@@ -94,9 +94,8 @@ class Command(BaseCommand):
                     # We may have previously seen a "all-models" request for
                     # this app (no model qualifier was given). In this case
                     # there is no need adding specific models to the list.
-                    if app_list_value is not None:
-                        if model not in app_list_value:
-                            app_list_value.append(model)
+                    if app_list_value is not None and model not in app_list_value:
+                        app_list_value.append(model)
                 except ValueError:
                     if primary_keys:
                         raise CommandError("You can only use --pks option with one model")
@@ -110,9 +109,8 @@ class Command(BaseCommand):
                         continue
                     app_list[app_config] = None
 
-        if related:
-            if len(app_list) != 1 or len(list(app_list.values())[0]) != 1:
-                raise CommandError("you can only use --related option with one model")
+        if related and (len(app_list) != 1 or len(list(app_list.values())[0]) != 1):
+            raise CommandError("you can only use --related option with one model")
 
         # Check that the serialization format exists; this is a shortcut to
         # avoid collating all the objects and _then_ failing.

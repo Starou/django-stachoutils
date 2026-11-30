@@ -80,9 +80,8 @@ def _log_for_forms(form, prefix=''):
     """ Fonction récursive, jusqu'à 3 niveaux. """
 
     msg = ''
-    if hasattr(form, 'changed_data'):
-        if form.changed_data:
-            msg += prefix + ', '.join(form.changed_data) + '. '
+    if hasattr(form, 'changed_data') and form.changed_data:
+        msg += prefix + ', '.join(form.changed_data) + '. '
     if hasattr(form, 'forms'):  # cas du formset.
         for formset_form in form.forms:
             # Dans le cas d'un niveau de récursion 3, le prefix souhaité

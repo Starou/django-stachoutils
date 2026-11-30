@@ -68,9 +68,8 @@ def clean_lettrine(txt):
     if match:
         match = match.groups()
         supp_premier_espace = True
-        if match[0] == 'A':
-            if match[2] not in ('u', 'ux', 'vec', 'utour',):
-                supp_premier_espace = False
+        if match[0] == 'A' and match[2] not in ('u', 'ux', 'vec', 'utour',):
+            supp_premier_espace = False
         if supp_premier_espace:
             txt = rx_lettrine.sub(r'\1\3\4', txt)
     return txt

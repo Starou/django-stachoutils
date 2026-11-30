@@ -437,9 +437,12 @@ class FilterAll(Filter):
         self.value = None
 
     def _get_is_selected(self):
-        if self._is_selected is None:
-            if self.key not in self.current_filters and self.isnull not in self.current_filters:
-                self._is_selected = True
+        if (
+            self._is_selected is None
+            and self.key not in self.current_filters
+            and self.isnull not in self.current_filters
+        ):
+            self._is_selected = True
         return self._is_selected
     is_selected = property(_get_is_selected)
 
