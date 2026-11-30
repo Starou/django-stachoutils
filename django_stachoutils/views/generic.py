@@ -281,12 +281,12 @@ def get_filter(model, current_filters, filter_params):
 
     if choices is not None:
         FilterKlass = FilterSimple
-        if type(choices) == QuerySet:
+        if type(choices) is QuerySet:
             FilterKlass = Filter
     else:
         if not field:
             field, attrib = discover_field(model, filter_key)
-        if type(field) == BooleanField:
+        if type(field) is BooleanField:
             FilterKlass = FilterSimple
             choices = [
                 ('1', 'Oui'),
