@@ -60,7 +60,8 @@ class Band(models.Model):
     genre = models.ForeignKey("MusicGenre", null=True, blank=True)
 
     class Yaaac:
-        user_passes_test = lambda instance, u: True
+        def user_passes_test(instance, u):
+            return True
         allows_suggest_by = ['name', 'get_full_info']
 
     def __unicode__(self):
@@ -85,7 +86,8 @@ class BandMember(models.Model):
         unique_together = (('first_name', 'last_name'),)
 
     class Yaaac:
-        user_passes_test = lambda instance, u: True
+        def user_passes_test(instance, u):
+            return True
         allows_suggest_by = ['get_full_name']
 
     def __unicode__(self):
