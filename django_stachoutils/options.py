@@ -6,10 +6,7 @@ from django.utils.encoding import force_str
 
 
 def log_addition(request_or_user, obj, message="Creation"):
-    if hasattr(request_or_user, 'user'):
-        user_id = request_or_user.user.pk
-    else:
-        user_id = request_or_user.pk
+    user_id = request_or_user.user.pk if hasattr(request_or_user, 'user') else request_or_user.pk
     LogEntry.objects.log_action(
         user_id         = user_id,
         content_type_id = ContentType.objects.get_for_model(obj).pk,
@@ -21,10 +18,7 @@ def log_addition(request_or_user, obj, message="Creation"):
 
 
 def log_change(request_or_user, obj, message):
-    if hasattr(request_or_user, 'user'):
-        user_id = request_or_user.user.pk
-    else:
-        user_id = request_or_user.pk
+    user_id = request_or_user.user.pk if hasattr(request_or_user, 'user') else request_or_user.pk
     LogEntry.objects.log_action(
         user_id         = user_id,
         content_type_id = ContentType.objects.get_for_model(obj).pk,
@@ -36,10 +30,7 @@ def log_change(request_or_user, obj, message):
 
 
 def log_deletion(request_or_user, obj, object_repr):
-    if hasattr(request_or_user, 'user'):
-        user_id = request_or_user.user.pk
-    else:
-        user_id = request_or_user.pk
+    user_id = request_or_user.user.pk if hasattr(request_or_user, 'user') else request_or_user.pk
     LogEntry.objects.log_action(
         user_id         = user_id,
         content_type_id = ContentType.objects.get_for_model(obj).pk,

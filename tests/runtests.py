@@ -102,10 +102,7 @@ def setup(verbosity, test_labels):
     django.setup()
 
     # Load the test model apps.
-    if not test_labels:
-        modules = get_test_modules()
-    else:
-        modules = {label.split(".")[0] for label in test_labels}
+    modules = get_test_modules() if not test_labels else {label.split(".")[0] for label in test_labels}
 
     for module_label in modules:
         settings.INSTALLED_APPS.append(module_label)

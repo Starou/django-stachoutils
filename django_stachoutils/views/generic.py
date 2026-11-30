@@ -179,10 +179,7 @@ def get_ordering_params(request, model, columns, default_order):
             # we are looking for a method here.
             except AttributeError:
                 attr = None
-            if hasattr(attr, 'ordering'):
-                order_fields = attr.ordering
-            else:
-                order_fields = [attr_name]
+            order_fields = attr.ordering if hasattr(attr, 'ordering') else [attr_name]
 
         order_type = ''
         if request.GET[ORDER_TYPE_ATTR] == 'desc':
@@ -201,10 +198,7 @@ def has_column_perm(user, column):
     if not perms:
         return True
     for perm in perms:
-        if perm[0] == '!':
-            user_has_perm = not user.has_perm(perm[1:])
-        else:
-            user_has_perm = user.has_perm(perm)
+        user_has_perm = not user.has_perm(perm[1:]) if perm[0] == '!' else user.has_perm(perm)
         if not user_has_perm:
             return False
     return True

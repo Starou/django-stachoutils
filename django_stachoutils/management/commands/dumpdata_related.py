@@ -40,10 +40,7 @@ class Command(BaseCommand):
         pks = options.get('primary_keys')
         related = options.get('related')
 
-        if pks:
-            primary_keys = pks.split(',')
-        else:
-            primary_keys = []
+        primary_keys = pks.split(',') if pks else []
 
         if related:
             related = related.split(',')
@@ -129,10 +126,7 @@ class Command(BaseCommand):
                 if model in excluded_models:
                     continue
                 if not model._meta.proxy and router.allow_migrate(using, model):
-                    if use_base_manager:
-                        objects = model._base_manager
-                    else:
-                        objects = model._default_manager
+                    objects = model._base_manager if use_base_manager else model._default_manager
 
                     queryset = objects.using(using).order_by(model._meta.pk.name)
                     if primary_keys:
