@@ -1,6 +1,7 @@
 
-from past.builtins import basestring
 from django.db.models import Aggregate, IntegerField
+from past.builtins import basestring
+
 
 class SumExtra(Aggregate):
     function = 'SUM'

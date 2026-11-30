@@ -1,12 +1,13 @@
 
-from django import forms
 from django import VERSION as DJ_VERSION
+from django import forms
 from django.contrib.admin.models import LogEntry
 from django.contrib.auth.models import User
 from django.forms.models import inlineformset_factory
 from django.test import RequestFactory, TestCase
 
 from django_stachoutils import options
+
 from .models import Car, CarOption
 
 

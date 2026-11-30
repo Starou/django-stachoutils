@@ -1,6 +1,7 @@
 import os
-import time
 import tempfile
+import time
+
 import hotshot
 from django.conf import settings
 

@@ -1,8 +1,8 @@
 from django.contrib import admin
-from django.db.models import TextField, CharField
-from django_stachoutils.forms.widgets import AdminTexteEditeur, TextInputCounter, TextareaCounter
-from my_app import models
+from django.db.models import CharField, TextField
 
+from django_stachoutils.forms.widgets import AdminTexteEditeur, TextareaCounter, TextInputCounter
+from my_app import models
 
 
 class BandMemberAdmin(admin.ModelAdmin):

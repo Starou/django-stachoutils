@@ -2,9 +2,9 @@
 #
 # Inspired from https://github.com/django/django/blob/master/tests/runtests.py.
 #
-from argparse import ArgumentParser
 import os
 import sys
+from argparse import ArgumentParser
 
 import django
 from django.apps import apps

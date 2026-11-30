@@ -1,5 +1,6 @@
 
 from urllib.parse import quote
+
 from django import forms
 from django.conf import settings
 from django.contrib.admin import widgets as admin_widgets
@@ -11,7 +12,6 @@ else:
     from django.template import Context, Template
 
 from ..templatetags.stachoutils_extras import truncate
-
 
 STATICS = {
     'js': [

@@ -4,13 +4,14 @@ import datetime
 import decimal
 import json
 import zipfile
-
 from io import BytesIO
+from pathlib import Path
 from xml.dom import minidom
+
 from django.conf import settings
 from django.test import TestCase
+
 from django_stachoutils import shortcuts
-from pathlib import Path
 
 
 class ResponseTest(TestCase):

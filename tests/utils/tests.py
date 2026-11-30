@@ -1,10 +1,11 @@
 
 import os
 from datetime import datetime
-from django.core.files.base import ContentFile
-from django.conf import settings
-from django.test import SimpleTestCase
 from pathlib import Path
+
+from django.conf import settings
+from django.core.files.base import ContentFile
+from django.test import SimpleTestCase
 
 import django_stachoutils as utils
 

@@ -1,6 +1,9 @@
 import logging
+
 from django.test import TestCase
+
 from django_stachoutils.log import BufferingSMTPHandler
+
 try:
     from unittest import mock
 except:

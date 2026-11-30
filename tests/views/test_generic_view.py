@@ -1,10 +1,13 @@
 
 import datetime
+
 from django.contrib.auth.models import Permission, User
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.messages.storage.base import BaseStorage
 from django.test import RequestFactory, TestCase
+
 from django_stachoutils.views import generic
+
 from .actions import sell_cars
 from .admin import CarAdmin
 from .models import Car, Company, Garage, Person

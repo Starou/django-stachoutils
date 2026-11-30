@@ -2,9 +2,11 @@
 import logging
 import logging.handlers
 import smtplib
-from django.core import mail
+
 from django.conf import settings
 from django.contrib import messages
+from django.core import mail
+
 from . import strip_accents
 
 levelname_to_int = {

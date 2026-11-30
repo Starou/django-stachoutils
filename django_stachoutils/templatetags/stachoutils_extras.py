@@ -1,15 +1,13 @@
 
-from past.builtins import basestring
-
 from django.conf import settings
-from django.template import Library, Context, Template
-from django.utils.safestring import mark_safe
+from django.template import Context, Library, Template
 from django.utils.http import urlencode
+from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _
+from past.builtins import basestring
 
 from django_stachoutils import urldecode
 from django_stachoutils.views.generic import ORDER_BY_ATTR, ORDER_TYPE_ATTR
-
 
 DOT = '.'
 # TODO: mettre ca dans les settings.

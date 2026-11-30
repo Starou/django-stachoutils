@@ -1,10 +1,12 @@
 
 import os
+from optparse import make_option
+
 import hotshot
 import hotshot.stats
+
 #import test.pystone
 from django.core.management.base import BaseCommand
-from optparse import make_option
 
 
 class Command(BaseCommand):

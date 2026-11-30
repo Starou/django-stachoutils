@@ -4,8 +4,8 @@ from django.forms.models import inlineformset_factory
 from django.test import TestCase
 
 from django_stachoutils.forms import ModelForm
-from .models import Car, CarOption
 
+from .models import Car, CarOption
 
 CarOptionFormSet = inlineformset_factory(Car, CarOption, fields=['name'])
 

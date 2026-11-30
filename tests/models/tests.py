@@ -1,6 +1,8 @@
-from django.test import TestCase
 from django import VERSION as DJ_VERSION
+from django.test import TestCase
+
 from django_stachoutils import models
+
 from .models import Car, Person
 
 

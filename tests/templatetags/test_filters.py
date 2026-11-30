@@ -1,7 +1,8 @@
 
 import datetime
-from django.test import TestCase
 from unittest import skipIf
+
+from django.test import TestCase
 
 from .models import Car
 from .utils import set_templates

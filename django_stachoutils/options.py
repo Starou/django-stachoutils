@@ -1,9 +1,8 @@
 
+from django.contrib.admin.models import ADDITION, CHANGE, DELETION, LogEntry
 from django.contrib.contenttypes.models import ContentType
-from django.contrib.admin.models import LogEntry, ADDITION, CHANGE, DELETION
+from django.core.paginator import EmptyPage, InvalidPage, Paginator
 from django.utils.encoding import force_str
-
-from django.core.paginator import Paginator, InvalidPage, EmptyPage
 
 
 def log_addition(request_or_user, obj, message="Creation"):

@@ -1,13 +1,15 @@
 from future import standard_library
+
 standard_library.install_aliases()
 import csv
-import decimal
 import datetime
+import decimal
 import zipfile
-
 from io import BytesIO
+
 from django.http import HttpResponse
 from django.shortcuts import _get_queryset
+
 from django_stachoutils import csv_utf8
 
 

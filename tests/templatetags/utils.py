@@ -1,5 +1,6 @@
-from django.template.engine import Engine
 from functools import wraps
+
+from django.template.engine import Engine
 
 
 def set_templates(templates):

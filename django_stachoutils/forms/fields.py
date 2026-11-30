@@ -1,5 +1,6 @@
 
 from django import forms
+
 from .widgets import ImageDroppableHiddenInput
 
 

@@ -1,7 +1,10 @@
 
 import datetime
+
 from django.test import RequestFactory, TestCase
+
 from django_stachoutils import options
+
 from .models import Car
 from .utils import set_templates
 

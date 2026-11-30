@@ -1,16 +1,18 @@
 
 from builtins import str as text
 from urllib.parse import unquote
+
 from django.contrib import admin, messages
 from django.contrib.admin.helpers import ACTION_CHECKBOX_NAME
 from django.contrib.admin.utils import label_for_field
 from django.db.models import Q
-from django.db.models.query import QuerySet
 from django.db.models.fields import BooleanField
+from django.db.models.query import QuerySet
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.utils.http import urlencode
 from django.utils.translation import gettext as _
+
 from django_stachoutils.options import paginate
 from django_stachoutils.views.actions import regroup_actions
 

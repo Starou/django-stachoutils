@@ -1,7 +1,9 @@
 
+from unittest import skipIf
+
 from django.db import connection
 from django.test import TestCase
-from unittest import skipIf
+
 from .models import Car
 
 

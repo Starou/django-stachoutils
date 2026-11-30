@@ -6,7 +6,6 @@ from django.utils.html import conditional_escape
 from django.utils.safestring import mark_safe
 from future.utils import with_metaclass
 
-
 # http://djangosnippets.org/snippets/2248/
 
 class ModelFormOptions:
