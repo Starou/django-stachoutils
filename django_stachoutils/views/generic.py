@@ -1,5 +1,4 @@
 
-from builtins import object
 from builtins import str as text
 from urllib.parse import unquote
 from django.contrib import admin, messages

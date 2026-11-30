@@ -1,5 +1,4 @@
 
-from builtins import str
 from django import forms
 from django import VERSION as DJ_VERSION
 from django.contrib.admin.models import LogEntry

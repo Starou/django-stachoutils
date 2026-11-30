@@ -1,5 +1,4 @@
 
-from builtins import object
 from urllib.parse import quote
 from django import forms
 from django.conf import settings

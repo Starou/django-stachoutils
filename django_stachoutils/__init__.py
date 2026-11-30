@@ -1,5 +1,4 @@
 
-from builtins import chr, map, range, str
 from urllib.parse import unquote
 import hashlib
 import re

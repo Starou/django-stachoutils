@@ -1,5 +1,3 @@
-from builtins import str
-from builtins import object
 
 
 # https://gist.github.com/sidmitra/646372

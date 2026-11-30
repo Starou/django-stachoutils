@@ -1,5 +1,4 @@
 
-from builtins import object
 from django import forms
 from django.forms.models import ModelFormMetaclass
 from django.shortcuts import get_object_or_404

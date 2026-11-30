@@ -1,6 +1,4 @@
 
-from builtins import range
-from builtins import object
 from django import forms
 from django.forms.models import ModelFormMetaclass
 from django.utils.encoding import force_str
