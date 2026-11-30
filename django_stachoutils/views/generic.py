@@ -212,7 +212,7 @@ def has_column_perm(user, column):
 
 def filter_queryset(queryset, filters, current_filters, modifier, modifier_args):
     filter_attrs = {}
-    filters_as_dict = dict([(f[0], f[1] if len(f) == 2 else {}) for f in filters])
+    filters_as_dict = {f[0]: f[1] if len(f) == 2 else {} for f in filters}
     for key, value in current_filters.items():
         root_key = key.replace('__exact', '')
         filter_params = filters_as_dict.get(root_key)
