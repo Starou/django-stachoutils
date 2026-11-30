@@ -25,7 +25,7 @@ def macroman_text_response(data, filename=None, encode=True):
 def encode_default(d):
     if isinstance(d, decimal.Decimal):
         return float(str(d))
-    elif isinstance(d, datetime.date) or isinstance(d, datetime.datetime):
+    elif isinstance(d, (datetime.date, datetime.datetime)):
         return d.isoformat()
     raise TypeError
 
