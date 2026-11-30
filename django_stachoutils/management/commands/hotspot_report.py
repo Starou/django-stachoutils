@@ -10,7 +10,7 @@ from optparse import make_option
 
 class Command(BaseCommand):
     args = '<path/to/profiling-file.prof>'
-    help = u"Génération de statistiques à partir d'un fichier du profiler Hotspot."
+    help = "Génération de statistiques à partir d'un fichier du profiler Hotspot."
 
     option_list = BaseCommand.option_list + (
         make_option('-n', '--nb-lines',
@@ -18,7 +18,7 @@ class Command(BaseCommand):
                     type="int",
                     dest='nb_lines',
                     default=50,
-                    help=u'Nombre de lignes à afficher dans le rapport.'),
+                    help='Nombre de lignes à afficher dans le rapport.'),
     )
 
     def handle(self, *args, **options):

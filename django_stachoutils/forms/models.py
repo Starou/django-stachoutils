@@ -120,7 +120,7 @@ class ModelForm(with_metaclass(ModelFormMetaclass, forms.ModelForm)):
     def _get_formset_prefix(self, key):
         formset_prefix = key.upper()
         if self.prefix:
-            formset_prefix = u'{}_{}'.format(self.prefix, formset_prefix)
+            formset_prefix = '{}_{}'.format(self.prefix, formset_prefix)
         return formset_prefix
 
     def _clean_form(self):
@@ -150,6 +150,6 @@ class ModelForm(with_metaclass(ModelFormMetaclass, forms.ModelForm)):
                 label = bf.label_tag(label, label_suffix="") or ''
             else:
                 label = ''
-            out.append(u"<th>%s</th>" % force_str(label))
+            out.append("<th>%s</th>" % force_str(label))
 
-        return mark_safe(u'<tr>%s</tr>' % ''.join(out))
+        return mark_safe('<tr>%s</tr>' % ''.join(out))

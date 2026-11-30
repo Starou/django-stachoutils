@@ -16,18 +16,18 @@ from pathlib import Path
 
 class ResponseTest(TestCase):
     def test_macroman_response(self):
-        data = u"B#Ω"
+        data = "B#Ω"
         response = shortcuts.macroman_text_response(data)
         self.assertEqual(response.content, b'B\xf0#\xbd')
 
     def test_macroman_response_with_filename(self):
-        data = u"B#Ω"
+        data = "B#Ω"
         response = shortcuts.macroman_text_response(data, filename='export.txt')
         self.assertEqual(response.content, b'B\xf0#\xbd')
         self.assertEqual(response['Content-Disposition'], 'attachment; filename="export.txt"')
 
     def test_xml_response(self):
-        data = u"""<?xml version="1.0"?><foo>This is a XML Document</foo>"""
+        data = """<?xml version="1.0"?><foo>This is a XML Document</foo>"""
         response = shortcuts.xml_response(data, filename="foo.xml")
         self.assertEqual(response.get('content-type'), 'application/xml')
         self.assertEqual(response.get('content-disposition'), 'attachment; filename="foo.xml"')
@@ -45,9 +45,9 @@ class ResponseTest(TestCase):
 
     def test_csv_response(self):
         rows = [
-            [u"Numéro de Serie", u"Marque", u"Modèle", u"Année"],
-            [u"SB2323", u"Saab", u"9.3 2.0t", u"2007"],
-            [u"LDNV005", u"Lada", u"Niva", u"2009"],
+            ["Numéro de Serie", "Marque", "Modèle", "Année"],
+            ["SB2323", "Saab", "9.3 2.0t", "2007"],
+            ["LDNV005", "Lada", "Niva", "2009"],
         ]
         response = shortcuts.csv_response(rows, "my_data.csv",
                                           {'delimiter': '|',

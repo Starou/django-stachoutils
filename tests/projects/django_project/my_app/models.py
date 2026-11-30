@@ -70,7 +70,7 @@ class Band(models.Model):
         return (self.name,)
 
     def get_full_info(self):
-        return u"%s (%s)" % (self.name, self.genre)
+        return "%s (%s)" % (self.name, self.genre)
 
 
 class BandMember(models.Model):
@@ -89,10 +89,10 @@ class BandMember(models.Model):
         allows_suggest_by = ['get_full_name']
 
     def __unicode__(self):
-        return u"%s %s" % (self.first_name, self.last_name)
+        return "%s %s" % (self.first_name, self.last_name)
 
     def natural_key(self):
         return (self.first_name, self.last_name)
 
     def get_full_name(self):
-        return u"%s %s" % (self.first_name, self.last_name)
+        return "%s %s" % (self.first_name, self.last_name)

@@ -102,7 +102,7 @@ def generic_list(request, queryset, columns, template, model, ClassAdmin=None,
             'actions': actions_par_groupe,
             'links': links,
             'path': request.path,
-            'full_path': u'%s?%s' % (request.path, request.GET.urlencode()),
+            'full_path': '%s?%s' % (request.path, request.GET.urlencode()),
             'list_id': list_id,
         }
         c.update(extra_params)
@@ -147,7 +147,7 @@ def generic_list(request, queryset, columns, template, model, ClassAdmin=None,
         'search': [s[0] for s in search],
         'get_params': dict(request.GET.items()),
         'path': request.path,
-        'full_path': u'%s?%s' % (request.path, request.GET.urlencode()),
+        'full_path': '%s?%s' % (request.path, request.GET.urlencode()),
         'list_id': list_id,
         'count_across': count_across,
     }
@@ -454,7 +454,7 @@ class FilterNone(Filter):
     def __init__(self, model, attr, filter_string, test, current_filters):
         super(FilterNone, self).__init__(None, attr, filter_string, 'isnull', current_filters)
         self.sibling_key = '%s__%s' % (filter_string, test)  # key for actual filtering
-        self.label = u'Aucun'
+        self.label = 'Aucun'
         self.value = True
 
     def _get_is_selected(self):

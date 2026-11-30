@@ -17,6 +17,6 @@ class Car(models.Model):
         return "cars/{}/".format(self.pk)
 
     def price_html(self):
-        return u'<em>{}</em>€'.format(self.price)
+        return '<em>{}</em>€'.format(self.price)
     price_html.allow_tags = True
     price.short_description = 'price'

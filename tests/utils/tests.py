@@ -12,45 +12,45 @@ import django_stachoutils as utils
 
 class UtilsTest(SimpleTestCase):
     def test_format_datetime(self):
-        self.assertEqual(utils.format_datetime(datetime(2017, 1, 31, 16, 58, 33)), u'Jan. 31, 2017, 4:58 p.m.')
-        self.assertEqual(utils.format_datetime(datetime(2017, 1, 31, 16, 58, 33), time=False), u'Jan. 31, 2017')
-        self.assertEqual(utils.format_datetime(datetime(2017, 1, 31, 16, 58, 33), date=False), u'4:58 p.m.')
+        self.assertEqual(utils.format_datetime(datetime(2017, 1, 31, 16, 58, 33)), 'Jan. 31, 2017, 4:58 p.m.')
+        self.assertEqual(utils.format_datetime(datetime(2017, 1, 31, 16, 58, 33), time=False), 'Jan. 31, 2017')
+        self.assertEqual(utils.format_datetime(datetime(2017, 1, 31, 16, 58, 33), date=False), '4:58 p.m.')
 
     def test_format_number(self):
         self.assertEqual(utils.format_number(2312), "2,312")
-        self.assertEqual(utils.format_number(2312, u" "), "2 312")
+        self.assertEqual(utils.format_number(2312, " "), "2 312")
         self.assertEqual(utils.format_number(), "")
 
     def test_truncate_chars(self):
         self.assertEqual(utils.truncate_chars("A quick brown fox jumps", 7), "A quick...")
-        self.assertEqual(utils.truncate_chars(u"¿ Holà señor, como estas ?", 12), u"¿ Holà señor...")
+        self.assertEqual(utils.truncate_chars("¿ Holà señor, como estas ?", 12), "¿ Holà señor...")
 
     def test_strip_accents(self):
-        self.assertEqual(utils.strip_accents(u"Midi-Pyrénées"), u'Midi-Pyrenees')
+        self.assertEqual(utils.strip_accents("Midi-Pyrénées"), 'Midi-Pyrenees')
 
     def test_format_xml_entity(self):
-        self.assertEqual(utils.format_xml_entity(u"Côtes d'Armor"), b'COTES-D-ARMOR')
+        self.assertEqual(utils.format_xml_entity("Côtes d'Armor"), b'COTES-D-ARMOR')
 
     def test_latin1_safe_xml_encode(self):
-        self.assertEqual(utils.latin1_safe_xml_encode(u"ϟϟ"), '&#991;&#991;')
+        self.assertEqual(utils.latin1_safe_xml_encode("ϟϟ"), '&#991;&#991;')
 
     def test_clean_lettrine(self):
-        self.assertEqual(utils.clean_lettrine(u"P aris. Superbe appartement"),
-                         u"Paris. Superbe appartement")
-        self.assertEqual(utils.clean_lettrine(u"A 2 pas de la Seine"),
-                         u"A 2 pas de la Seine")
+        self.assertEqual(utils.clean_lettrine("P aris. Superbe appartement"),
+                         "Paris. Superbe appartement")
+        self.assertEqual(utils.clean_lettrine("A 2 pas de la Seine"),
+                         "A 2 pas de la Seine")
 
     def test_int_to_roman(self):
-        self.assertEqual(utils.int_to_roman(13), u"XIII")
+        self.assertEqual(utils.int_to_roman(13), "XIII")
 
     def test_filter_non_printable(self):
-        self.assertEqual(utils.filter_non_printable(u"This is ϞϞ !\x04"), u"This is ϞϞ !")
+        self.assertEqual(utils.filter_non_printable("This is ϞϞ !\x04"), "This is ϞϞ !")
 
     def test_camelize(self):
-        self.assertEqual(utils.camelize(u"this is a string"), u"This Is A String")
+        self.assertEqual(utils.camelize("this is a string"), "This Is A String")
 
     def test_urldecode(self):
-        self.assertEqual(utils.urldecode(u"?foo=1&bar=2"), {u"foo": u"1", u"bar": u"2"})
+        self.assertEqual(utils.urldecode("?foo=1&bar=2"), {"foo": "1", "bar": "2"})
 
     def test_files_are_equal(self):
         image1 = os.path.join(settings.MEDIA_ROOT, 'jardin.jpg')
