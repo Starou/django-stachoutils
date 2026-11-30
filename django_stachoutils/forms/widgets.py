@@ -39,10 +39,10 @@ class TextareaCounter(AdminTexteEditeur):
     def __init__(self, max_signs=None, direction='up', attrs=None):
         self.max_signs = max_signs
         self.direction = direction
-        super(TextareaCounter, self).__init__(attrs)
+        super().__init__(attrs)
 
     def render(self, name, value, attrs=None, renderer=None):
-        textarea = super(TextareaCounter, self).render(name, value, attrs)
+        textarea = super().render(name, value, attrs)
         jscounter = ''
         if self.max_signs:
             label = "signe(s)"
@@ -75,10 +75,10 @@ class TextInputCounter(forms.TextInput):
     def __init__(self, max_signs=None, direction='up', attrs=None):
         self.max_signs = max_signs
         self.direction = direction
-        super(TextInputCounter, self).__init__(attrs)
+        super().__init__(attrs)
 
     def render(self, name, value, attrs=None, renderer=None):
-        textinput = super(TextInputCounter, self).render(name, value, attrs)
+        textinput = super().render(name, value, attrs)
         jscounter = ''
         if self.max_signs:
             label = "signe(s)"
@@ -109,7 +109,7 @@ class TextInputCounter(forms.TextInput):
 
 class ImageDroppableHiddenInput(forms.HiddenInput):
     def __init__(self, *args, **kwargs):
-        super(ImageDroppableHiddenInput, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         self.related_model, self.related_fieldname = None, None
         self.image_container_html = ''
         self.message = ''
@@ -121,7 +121,7 @@ class ImageDroppableHiddenInput(forms.HiddenInput):
         js = ('django_stachoutils/js/forms.js',)
 
     def render(self, name, value, attrs=None, renderer=None):
-        hidden_input = super(ImageDroppableHiddenInput, self).render(name, value, attrs=None)
+        hidden_input = super().render(name, value, attrs=None)
         image_tag = '<img />'
         display_name = '-'
         if value:

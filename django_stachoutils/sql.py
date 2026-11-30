@@ -16,7 +16,7 @@ class SumCase(Aggregate):
             extra['when'] = "'%s'" % extra['when']
         if extra['when'] is None:
             extra['when'] = True
-        super(SumCase, self).__init__(
+        super().__init__(
             expression,
             output_field=IntegerField(),
             **extra)
@@ -34,7 +34,7 @@ class CountCase(Aggregate):
         if extra['when'] is None:
             extra['when'] = True
             extra['case'] += ' IS NULL '
-        super(CountCase, self).__init__(
+        super().__init__(
             expression,
             output_field=IntegerField(),
             **extra)
@@ -48,7 +48,7 @@ class CountCase2(Aggregate):
         if isinstance(extra['when'], basestring):
             quote = extra.get('quote', "'")
             extra['when'] = "(%s%s%s)" % (quote, extra['when'], quote)
-        super(CountCase2, self).__init__(
+        super().__init__(
             expression,
             output_field=IntegerField(),
             **extra)

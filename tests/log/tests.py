@@ -11,7 +11,7 @@ class MessageStorage(BaseStorage):
     """
     def __init__(self, request, *args, **kwargs):
         self.messages = None
-        super(MessageStorage, self).__init__(request, *args, **kwargs)
+        super().__init__(request, *args, **kwargs)
 
     def _get(self, *args, **kwargs):
         return self.messages, True

@@ -19,7 +19,7 @@ class ModelFormOptions(object):
 class ModelFormMetaclass(ModelFormMetaclass):
     """ Ajoute les attributs self._forms.inlines """
     def __new__(cls, name, bases, attrs):
-        new_class = super(ModelFormMetaclass, cls).__new__(cls, name, bases, attrs)
+        new_class = super().__new__(cls, name, bases, attrs)
         new_class._forms = ModelFormOptions(getattr(new_class, 'Forms', None))
         return new_class
 
@@ -85,7 +85,7 @@ class ModelForm(with_metaclass(ModelFormMetaclass, forms.ModelForm)):
     """
 
     def __init__(self, *args, **kwargs):
-        super(ModelForm, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         if hasattr(self._forms, 'inlines'):
             self.inlineformsets = {}
             fset_initial = kwargs.get('initial', {}).get("_INLINES", {})
@@ -96,7 +96,7 @@ class ModelForm(with_metaclass(ModelFormMetaclass, forms.ModelForm)):
                                                    initial=initial, instance=self.instance)
 
     def save(self, *args, **kwargs):
-        instance = super(ModelForm, self).save(*args, **kwargs)
+        instance = super().save(*args, **kwargs)
         if hasattr(self._forms, 'inlines'):
             for fset in self.inlineformsets.values():
                 if not fset.has_changed():
@@ -105,7 +105,7 @@ class ModelForm(with_metaclass(ModelFormMetaclass, forms.ModelForm)):
         return instance
 
     def has_changed(self, *args, **kwargs):
-        has_changed = super(ModelForm, self).has_changed(*args, **kwargs)
+        has_changed = super().has_changed(*args, **kwargs)
         if has_changed:
             return True
         else:
@@ -123,7 +123,7 @@ class ModelForm(with_metaclass(ModelFormMetaclass, forms.ModelForm)):
         return formset_prefix
 
     def _clean_form(self):
-        super(ModelForm, self)._clean_form()
+        super()._clean_form()
         for key, fset in self.inlineformsets.items():
             if any(fset.errors):
                 self._errors['_%s' % fset.prefix] = fset.non_form_errors()

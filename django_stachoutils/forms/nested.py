@@ -17,7 +17,7 @@ class NestedModelFormOptions(object):
 class NestedModelFormMetaclass(ModelFormMetaclass):
     """ Ajoute les attributs self._nested.Form et self._nested.fk"""
     def __new__(cls, name, bases, attrs):
-        new_class = super(NestedModelFormMetaclass, cls).__new__(cls, name, bases, attrs)
+        new_class = super().__new__(cls, name, bases, attrs)
         # Declarez une class Nested.
         new_class._nested = NestedModelFormOptions(getattr(new_class, 'Nested', None))
         return new_class
@@ -31,7 +31,7 @@ class NestedModelForm(with_metaclass(NestedModelFormMetaclass, forms.ModelForm))
         nested_initial, nested_instance = {}, None
         if ('initial' in kwargs) and ('NESTED' in kwargs['initial']):
             nested_initial = kwargs['initial'].pop('NESTED')
-        super(NestedModelForm, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         # self.initial est un merge du paramètre 'initial' et des attrs de l'instance.
         nested_id = self.initial.get(self._nested.fk, None)
         # POST écrase initial si présent.
@@ -49,7 +49,7 @@ class NestedModelForm(with_metaclass(NestedModelFormMetaclass, forms.ModelForm))
 
     def _get_errors(self):
         if self._errors is None:
-            super(NestedModelForm, self).errors
+            super().errors
             if not self.is_bound:  # Stop further processing.
                 return self._errors
             if self.has_changed() or self.nested_form.has_changed():
@@ -70,7 +70,7 @@ class NestedModelForm(with_metaclass(NestedModelFormMetaclass, forms.ModelForm))
 
     def has_changed(self, *args, **kwargs):
         nested_has_changed = self.nested_form.has_changed()
-        host_has_changed = super(NestedModelForm, self).has_changed(*args, **kwargs)
+        host_has_changed = super().has_changed(*args, **kwargs)
         if host_has_changed or nested_has_changed:
             return True
         self.nested_form._errors = {}  # Why do we need to do that ? If not, next
@@ -83,7 +83,7 @@ class NestedModelForm(with_metaclass(NestedModelFormMetaclass, forms.ModelForm))
         self.nested_instance = None
         if self.nested_form.has_changed():
             self.nested_instance = self.nested_form.save()
-        instance = super(NestedModelForm, self).save(*args, **kwargs)
+        instance = super().save(*args, **kwargs)
         if self.nested_instance:
             setattr(instance, self._nested.fk, self.nested_instance)
             instance.save()

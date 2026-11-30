@@ -422,7 +422,7 @@ class Filter(object):
 
 class FilterSimple(Filter):
     def __init__(self, choice, attr, filter_string, test, current_filters):
-        super(FilterSimple, self).__init__(None, attr, filter_string, test, current_filters)
+        super().__init__(None, attr, filter_string, test, current_filters)
         self.label = choice[1]
         self.value = str(choice[0])
 
@@ -431,7 +431,7 @@ class FilterAll(Filter):
     """Désactive le filtre en selectionnant tous les objects. """
 
     def __init__(self, attr, filter_string, test, current_filters):
-        super(FilterAll, self).__init__(None, attr, filter_string, test, current_filters)
+        super().__init__(None, attr, filter_string, test, current_filters)
         self.label = _("All")
         self.value = None
 
@@ -444,14 +444,14 @@ class FilterAll(Filter):
 
     def get_base_filters(self):
         """L'url est construite à partir de l'url en cours, en supp l'eventuel filtre sur le groupe. """
-        filters = super(FilterAll, self).get_base_filters()
+        filters = super().get_base_filters()
         filters.pop(self.key, None)
         return filters
 
 
 class FilterNone(Filter):
     def __init__(self, model, attr, filter_string, test, current_filters):
-        super(FilterNone, self).__init__(None, attr, filter_string, 'isnull', current_filters)
+        super().__init__(None, attr, filter_string, 'isnull', current_filters)
         self.sibling_key = '%s__%s' % (filter_string, test)  # key for actual filtering
         self.label = 'Aucun'
         self.value = True
@@ -463,7 +463,7 @@ class FilterNone(Filter):
     is_selected = property(_get_is_selected)
 
     def get_base_filters(self):
-        filters = super(FilterNone, self).get_base_filters()
+        filters = super().get_base_filters()
         filters.update({self.key: self.value})
         if self.sibling_key in filters:
             del filters[self.sibling_key]
