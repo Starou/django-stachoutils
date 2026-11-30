@@ -32,9 +32,9 @@ def generic_change_response(request, url_continue, url_add_another, url_default)
 
 
 def generic_list(request, queryset, columns, template, model, ClassAdmin=None,
-                 actions=[], filters=(), links=(), search=(), default_order=None,
-                 paginate_by_default=100, paginates_by=[], qset_modifier=None,
-                 qset_modifier_args=[], extra_params={}):
+                 actions=None, filters=(), links=(), search=(), default_order=None,
+                 paginate_by_default=100, paginates_by=None, qset_modifier=None,
+                 qset_modifier_args=None, extra_params=None):
     """
      actions_par_groupe = [
         ('groupeA', [('action_1', 'libellé de l'action 1'),
@@ -42,6 +42,10 @@ def generic_list(request, queryset, columns, template, model, ClassAdmin=None,
         ('groupeB', [('action_2', 'libellé de l'action 2')]),
      ]
     """
+    actions = actions if actions is not None else []
+    paginates_by = paginates_by if paginates_by is not None else []
+    qset_modifier_args = qset_modifier_args if qset_modifier_args is not None else []
+    extra_params = extra_params if extra_params is not None else {}
     list_id = model._meta.verbose_name
     set_columns_labels(model, columns)
 

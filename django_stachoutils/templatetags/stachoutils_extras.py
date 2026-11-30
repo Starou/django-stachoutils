@@ -16,7 +16,8 @@ PAGINATE_BY_VAR = 'paginate_by'
 register = Library()
 
 
-def paginator_number(page, i, get_params={}):
+def paginator_number(page, i, get_params=None):
+    get_params = get_params if get_params is not None else {}
     if i == DOT:
         return '... '
     elif i == page.number - 1:
@@ -28,7 +29,8 @@ def paginator_number(page, i, get_params={}):
 paginator_number = register.simple_tag(paginator_number)
 
 
-def paginator_bootstrap_number(page, i, get_params={}):
+def paginator_bootstrap_number(page, i, get_params=None):
+    get_params = get_params if get_params is not None else {}
     css = 'page-item'
     if i == DOT:
         return mark_safe('<li class="%s">...</li>' % css)
@@ -41,7 +43,8 @@ def paginator_bootstrap_number(page, i, get_params={}):
 paginator_bootstrap_number = register.simple_tag(paginator_bootstrap_number)
 
 
-def paginate_by_number(page, i, current_pagination, get_params={}):
+def paginate_by_number(page, i, current_pagination, get_params=None):
+    get_params = get_params if get_params is not None else {}
     if i == DOT:
         return '... '
     elif i == current_pagination:
@@ -54,7 +57,8 @@ def paginate_by_number(page, i, current_pagination, get_params={}):
 paginate_by_number = register.simple_tag(paginate_by_number)
 
 
-def paginate_by_number_bootstrap(page, i, current_pagination, get_params={}):
+def paginate_by_number_bootstrap(page, i, current_pagination, get_params=None):
+    get_params = get_params if get_params is not None else {}
     css = 'page-item'
     if i == current_pagination:
         css += ' active'
@@ -67,7 +71,9 @@ paginate_by_number_bootstrap = register.simple_tag(paginate_by_number_bootstrap)
 
 
 # Librement inspiré de : http://code.djangoproject.com/browser/django/trunk/django/contrib/admin/templatetags/admin_list.py
-def _pagination(page, current_pagination, paginates_by=[], get_params={}):
+def _pagination(page, current_pagination, paginates_by=None, get_params=None):
+    paginates_by = paginates_by if paginates_by is not None else []
+    get_params = get_params if get_params is not None else {}
     paginates_by = paginates_by and (paginates_by + ['All']) or []
     paginator = page.paginator
     pagination_required = (paginator.num_pages - 1)
@@ -106,12 +112,12 @@ def _pagination(page, current_pagination, paginates_by=[], get_params={}):
     }
 
 
-def pagination(page, current_pagination, paginates_by=[], get_params={}):
+def pagination(page, current_pagination, paginates_by=None, get_params=None):
     return _pagination(page, current_pagination, paginates_by, get_params)
 pagination = register.inclusion_tag('django_stachoutils/pagination.html')(pagination)
 
 
-def pagination_bootstrap(page, current_pagination, paginates_by=[], get_params={}):
+def pagination_bootstrap(page, current_pagination, paginates_by=None, get_params=None):
     return _pagination(page, current_pagination, paginates_by, get_params)
 pagination_bootstrap = register.inclusion_tag('django_stachoutils/pagination_bootstrap.html')(pagination_bootstrap)
 

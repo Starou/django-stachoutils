@@ -58,7 +58,9 @@ def zip_response(files, filename):
     return response
 
 
-def csv_response(rows, filename, kwargs={'delimiter': ',', 'quoting': csv.QUOTE_ALL}):
+def csv_response(rows, filename, kwargs=None):
+    if kwargs is None:
+        kwargs = {'delimiter': ',', 'quoting': csv.QUOTE_ALL}
     response = HttpResponse(content_type='text/csv')
     response['Content-Disposition'] = 'attachment; filename="%s"' % filename
 
