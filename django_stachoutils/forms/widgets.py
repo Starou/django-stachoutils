@@ -114,7 +114,7 @@ class ImageDroppableHiddenInput(forms.HiddenInput):
         self.image_container_html = ''
         self.message = ''
 
-    class Media(object):
+    class Media:
         css = {
             'all': ('django_stachoutils/css/forms.css',)
         }

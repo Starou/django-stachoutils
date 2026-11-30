@@ -3,7 +3,7 @@ from builtins import object
 
 
 # https://gist.github.com/sidmitra/646372
-class ExceptionUserInfoMiddleware(object):
+class ExceptionUserInfoMiddleware:
     def __init__(self, get_response=None):
         self.get_response = get_response
 

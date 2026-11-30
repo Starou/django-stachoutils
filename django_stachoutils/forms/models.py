@@ -11,7 +11,7 @@ from future.utils import with_metaclass
 
 # http://djangosnippets.org/snippets/2248/
 
-class ModelFormOptions(object):
+class ModelFormOptions:
     def __init__(self, options=None):
         self.inlines = getattr(options, 'inlines', {})
 

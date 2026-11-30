@@ -376,7 +376,7 @@ def is_a_filter(model, filtr):
         return True
 
 
-class Filter(object):
+class Filter:
     """An object to represente the filters in the index pages. Works on FK. """
 
     def __init__(self, instance, attr, filter_string, test, current_filters):

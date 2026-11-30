@@ -1,7 +1,7 @@
 import csv
 
 
-class UnicodeWriter(object):
+class UnicodeWriter:
     def __init__(self, f, **kwargs):
         self.writer = csv.writer(f, **kwargs)
 

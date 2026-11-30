@@ -8,7 +8,7 @@ from future.utils import with_metaclass
 NESTED_NON_FIELD_ERRORS = '__nested__'
 
 
-class NestedModelFormOptions(object):
+class NestedModelFormOptions:
     def __init__(self, options=None):
         self.Form = getattr(options, 'form', None)  # Class.
         self.fk = getattr(options, 'fk', None)      # fk name.
