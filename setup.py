@@ -22,7 +22,6 @@ setup(
         'Issue Tracker': 'https://github.com/Starou/django-stachoutils/issues',
     },
     long_description=README,
-    install_requires=['future'],
     packages=[
         'django_stachoutils',
         'django_stachoutils.management',

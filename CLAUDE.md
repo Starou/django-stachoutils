@@ -38,7 +38,7 @@ make coverage                                # what CI runs (writes coverage.lco
 subdirectory of `tests/` that has an `__init__.py` as an app. A new test area is
 therefore a new package in `tests/` (with a `models.py` if it needs models).
 
-Dependencies: `django`, `future`, `Pillow`, `sorl-thumbnail`, `django_thumbor`, `coverage`.
+Dependencies: `django`, `Pillow`, `sorl-thumbnail`, `django_thumbor`, `coverage`.
 CI (`.github/workflows/runtests.yml`) tests Python 3.11 against Django 4.2 and 5.2;
 changes must work on both. The `Vagrantfile` provides an equivalent environment.
 
@@ -49,8 +49,6 @@ changes must work on both. The `Vagrantfile` provides an equivalent environment.
   each edited `.py` file.
 - Existing code is a mix of English and French (comments, docstrings, user
   messages such as "Veuillez sélectionner une action"). Match the surrounding file.
-- A few Python 2 shims remain (`future.utils.with_metaclass`, `past.builtins.basestring`,
-  `from builtins import str as text`), hence the `future` dependency; don't spread them to new code.
 - Commit messages are short, imperative, often prefixed by the area (`Generic List: …`, `options._log_for_forms(): …`).
 - Releases: version lives only in `setup.py`; bump it in a dedicated commit
   (`Bump to X.Y.Z`, pre-releases as `X.Y.ZaN`). Work goes through PRs to `master`.
