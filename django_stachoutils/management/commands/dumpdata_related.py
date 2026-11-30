@@ -52,13 +52,13 @@ class Command(BaseCommand):
                 try:
                     model = apps.get_model(exclude)
                 except LookupError:
-                    raise CommandError('Unknown model in excludes: %s' % exclude)
+                    raise CommandError('Unknown model in excludes: %s' % exclude) from None
                 excluded_models.add(model)
             else:
                 try:
                     app_config = apps.get_app_config(exclude)
                 except LookupError:
-                    raise CommandError('Unknown app in excludes: %s' % exclude)
+                    raise CommandError('Unknown app in excludes: %s' % exclude) from None
                 excluded_apps.add(app_config)
 
         if len(app_labels) == 0:
@@ -78,13 +78,13 @@ class Command(BaseCommand):
                     try:
                         app_config = apps.get_app_config(app_label)
                     except LookupError:
-                        raise CommandError("Unknown application: %s" % app_label)
+                        raise CommandError("Unknown application: %s" % app_label) from None
                     if app_config.models_module is None or app_config in excluded_apps:
                         continue
                     try:
                         model = app_config.get_model(model_label)
                     except LookupError:
-                        raise CommandError("Unknown model: %s.%s" % (app_label, model_label))
+                        raise CommandError("Unknown model: %s.%s" % (app_label, model_label)) from None
 
                     app_list_value = app_list.setdefault(app_config, [])
 
@@ -95,13 +95,13 @@ class Command(BaseCommand):
                         app_list_value.append(model)
                 except ValueError:
                     if primary_keys:
-                        raise CommandError("You can only use --pks option with one model")
+                        raise CommandError("You can only use --pks option with one model") from None
                     # This is just an app - no model qualifier
                     app_label = label
                     try:
                         app_config = apps.get_app_config(app_label)
                     except LookupError:
-                        raise CommandError("Unknown application: %s" % app_label)
+                        raise CommandError("Unknown application: %s" % app_label) from None
                     if app_config.models_module is None or app_config in excluded_apps:
                         continue
                     app_list[app_config] = None
@@ -188,4 +188,4 @@ class Command(BaseCommand):
         except Exception as e:
             if show_traceback:
                 raise
-            raise CommandError("Unable to serialize database: %s" % e)
+            raise CommandError("Unable to serialize database: %s" % e) from e
