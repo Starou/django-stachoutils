@@ -137,7 +137,7 @@ class ModelForm(with_metaclass(ModelFormMetaclass, forms.ModelForm)):
 
     def labels_as_tr(self):
         out = []
-        for name in self.fields.keys():
+        for name in self.fields:
             bf = self[name]
             if bf.is_hidden:
                 continue
