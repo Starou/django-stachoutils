@@ -4,7 +4,7 @@ from django.template.engine import Engine
 
 
 def set_templates(templates):
-    templates = dict((name, '{% load stachoutils_extras i18n %}' + html) for name, html in templates.items())
+    templates = {name: '{% load stachoutils_extras i18n %}' + html for name, html in templates.items()}
     loaders = [
         ('django.template.loaders.cached.Loader', [
             ('django.template.loaders.locmem.Loader', templates),
