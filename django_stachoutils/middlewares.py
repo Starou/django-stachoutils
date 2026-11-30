@@ -13,5 +13,5 @@ class ExceptionUserInfoMiddleware:
             if request.user.is_authenticated:
                 request.META['USERNAME'] = str(request.user.username)
                 request.META['USER_EMAIL'] = str(request.user.email)
-        except:
+        except Exception:
             pass

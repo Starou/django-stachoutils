@@ -1,13 +1,9 @@
 import logging
+from unittest import mock
 
 from django.test import TestCase
 
 from django_stachoutils.log import BufferingSMTPHandler
-
-try:
-    from unittest import mock
-except:
-    from unittest import mock
 
 
 class BufferingSMTPHandlerTest(TestCase):

@@ -51,7 +51,7 @@ class BufferingSMTPHandler(logging.handlers.BufferingHandler):
                     msg = msg + strip_accents(msg_bit).encode('ascii') + b"\r\n"
                 smtp.sendmail(self.fromaddr, self.toaddrs, msg)
                 smtp.quit()
-            except:
+            except Exception:
                 for record in self.buffer:
                     self.handleError(record)
             self.buffer = []
