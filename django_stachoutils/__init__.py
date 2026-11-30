@@ -106,9 +106,7 @@ def camelize(txt):
 
 
 def files_are_equal(f1, f2):
-    if f1.size != f2.size:
-        return False
-    elif _digest_file(f1) != _digest_file(f2):
+    if f1.size != f2.size or _digest_file(f1) != _digest_file(f2):
         return False
     return True
 
