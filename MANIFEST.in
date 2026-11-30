@@ -2,6 +2,7 @@ include LICENSE
 graft tests
 exclude tests/coveralls.yaml
 exclude tests/.coverage
+exclude tests/coverage.lcov
 prune tests/coverage-report
 global-exclude *.pyc
 global-exclude *.sqlite
