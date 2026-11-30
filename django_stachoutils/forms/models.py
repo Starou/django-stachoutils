@@ -121,7 +121,7 @@ class ModelForm(with_metaclass(ModelFormMetaclass, forms.ModelForm)):
 
     def _clean_form(self):
         super()._clean_form()
-        for key, fset in self.inlineformsets.items():
+        for _key, fset in self.inlineformsets.items():
             if any(fset.errors):
                 self._errors['_%s' % fset.prefix] = fset.non_form_errors()
             for i in range(fset.total_form_count()):

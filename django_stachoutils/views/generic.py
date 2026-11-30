@@ -79,7 +79,7 @@ def generic_list(request, queryset, columns, template, model, ClassAdmin=None,
             return HttpResponseRedirect(url_from)
 
         # l'action est un callable.
-        for group, actions_in_group in actions:
+        for _group, actions_in_group in actions:
             for act in actions_in_group:
                 if callable(act) and act.__name__ == action:
                     # On filtre les objets selectionnés si le queryset est un vrai queryset.
