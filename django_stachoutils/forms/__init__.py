@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 from .fields import ImageModelChoiceField
 from .models import ModelFormOptions, ModelFormMetaclass, ModelForm

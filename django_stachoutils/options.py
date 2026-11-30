@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.admin.models import LogEntry, ADDITION, CHANGE, DELETION
