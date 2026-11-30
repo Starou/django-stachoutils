@@ -1,5 +1,6 @@
 
 
+import contextlib
 from collections import OrderedDict
 
 from django.apps import apps
@@ -181,10 +182,11 @@ class Command(BaseCommand):
 
         try:
             self.stdout.ending = None
-            serializers.serialize(format, get_objects(), indent=indent,
-                                  use_natural_foreign_keys=use_natural_foreign_keys,
-                                  use_natural_primary_keys=use_natural_primary_keys,
-                                  stream=open(output, 'w') if output else self.stdout)
+            with open(output, 'w') if output else contextlib.nullcontext(self.stdout) as stream:
+                serializers.serialize(format, get_objects(), indent=indent,
+                                      use_natural_foreign_keys=use_natural_foreign_keys,
+                                      use_natural_primary_keys=use_natural_primary_keys,
+                                      stream=stream)
         except Exception as e:
             if show_traceback:
                 raise
