@@ -1,9 +1,8 @@
-# -*- coding: utf-8 -*-
-
 from django import forms
 from django.test import TestCase
 
 from django_stachoutils.forms import NestedModelForm
+
 from .models import Car, Person
 
 
@@ -14,9 +13,10 @@ class PersonForm(forms.ModelForm):
 
 
 class CarForm(NestedModelForm):
-    owner = forms.ModelChoiceField(queryset=Person.objects.all(),
-                                   initial=None, required=False,
-                                   widget=forms.HiddenInput())
+    owner = forms.ModelChoiceField(
+        queryset=Person.objects.all(), initial=None, required=False, widget=forms.HiddenInput()
+    )
+
     class Meta:
         model = Car
         fields = ('name', 'brand', 'owner')
@@ -43,7 +43,7 @@ class NestedModelFormTest(TestCase):
                 <input id="id_owner" name="owner" type="hidden" />
               </td>
             </tr>
-            """
+            """,
         )
         self.assertHTMLEqual(
             form.nested_form.as_table(),
@@ -65,15 +65,17 @@ class NestedModelFormTest(TestCase):
                   </select>
               </td>
             </tr>
-            """
+            """,
         )
 
     def test_bound_nested_model_form(self):
-        form = CarForm({
-            'name': '9.3 2.0t',
-            'brand': 'Saab',
-            'owner': '',
-        })
+        form = CarForm(
+            {
+                'name': '9.3 2.0t',
+                'brand': 'Saab',
+                'owner': '',
+            }
+        )
         self.assertTrue(form.is_valid())
         form.save()
         my_car = Car.objects.latest('pk')
@@ -81,19 +83,25 @@ class NestedModelFormTest(TestCase):
         self.assertEqual(my_car.name, '9.3 2.0t')
 
         # Data hasn't changed.
-        form = CarForm({
-            'name': '9.3 2.0t',
-            'brand': 'Saab',
-            'owner': '',
-        }, instance=my_car)
+        form = CarForm(
+            {
+                'name': '9.3 2.0t',
+                'brand': 'Saab',
+                'owner': '',
+            },
+            instance=my_car,
+        )
         self.assertFalse(form.has_changed())
 
         # Data has changed.
-        form = CarForm({
-            'name': '9.3 2.0T Biopower',
-            'brand': 'Saab',
-            'owner': '',
-        }, instance=my_car)
+        form = CarForm(
+            {
+                'name': '9.3 2.0T Biopower',
+                'brand': 'Saab',
+                'owner': '',
+            },
+            instance=my_car,
+        )
         self.assertTrue(form.has_changed())
 
         form.save()
@@ -102,14 +110,16 @@ class NestedModelFormTest(TestCase):
         self.assertEqual(my_car.name, '9.3 2.0T Biopower')
 
         # With nested data.
-        form = CarForm({
-            'name': '900 Turbo 16',
-            'brand': 'Saab',
-            'owner': '',
-            'None_OWNER-name': 'Stan',
-            'None_OWNER-lastname': 'Guerra',
-            'None_OWNER-gender': 'male',
-        })
+        form = CarForm(
+            {
+                'name': '900 Turbo 16',
+                'brand': 'Saab',
+                'owner': '',
+                'None_OWNER-name': 'Stan',
+                'None_OWNER-lastname': 'Guerra',
+                'None_OWNER-gender': 'male',
+            }
+        )
         self.assertTrue(form.is_valid())
         form.save()
         my_car = Car.objects.latest('pk')
@@ -118,34 +128,42 @@ class NestedModelFormTest(TestCase):
         self.assertEqual(my_car.owner.name, 'Stan')
 
     def test_bound_nested_model_form_with_invalid_data(self):
-        form = CarForm({
-            'name': 'Nine Three Two-liters Turbocharged',
-            'brand': 'Saab',
-            'owner': '',
-        })
+        form = CarForm(
+            {
+                'name': 'Nine Three Two-liters Turbocharged',
+                'brand': 'Saab',
+                'owner': '',
+            }
+        )
         self.assertFalse(form.is_valid())
-        self.assertEqual(form.non_nested_errors, {'name':['Ensure this value has at most 20 characters (it has 34).']})
+        self.assertEqual(form.non_nested_errors, {'name': ['Ensure this value has at most 20 characters (it has 34).']})
 
     def test_prefixed_bound_nested_model_form(self):
-        form = CarForm({
-            'car-name': '9.3 2.0t',
-            'car-brand': 'Saab',
-            'car-owner': '',
-        }, prefix='car')
+        form = CarForm(
+            {
+                'car-name': '9.3 2.0t',
+                'car-brand': 'Saab',
+                'car-owner': '',
+            },
+            prefix='car',
+        )
         self.assertTrue(form.is_valid())
         form.save()
         my_car = Car.objects.latest('pk')
         self.assertEqual(my_car.brand, 'Saab')
         self.assertEqual(my_car.name, '9.3 2.0t')
 
-        form = CarForm({
-            'car-name': '900 Turbo 16',
-            'car-brand': 'Saab',
-            'car-owner': '',
-            'car_OWNER-name': 'Stan',
-            'car_OWNER-lastname': 'Guerra',
-            'car_OWNER-gender': 'male',
-        }, prefix='car')
+        form = CarForm(
+            {
+                'car-name': '900 Turbo 16',
+                'car-brand': 'Saab',
+                'car-owner': '',
+                'car_OWNER-name': 'Stan',
+                'car_OWNER-lastname': 'Guerra',
+                'car_OWNER-gender': 'male',
+            },
+            prefix='car',
+        )
         self.assertTrue(form.is_valid())
         form.save()
         my_car = Car.objects.latest('pk')

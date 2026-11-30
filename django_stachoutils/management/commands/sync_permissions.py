@@ -1,8 +1,9 @@
-from django.core.management.base import BaseCommand
-from django.db.models import get_models, get_app
 from django.contrib.auth.management import create_permissions
+from django.core.management.base import BaseCommand
+from django.db.models import get_app, get_models
 
 # http://djangosnippets.org/snippets/2398/
+
 
 class Command(BaseCommand):
     args = '<app app ...>'

@@ -24,6 +24,7 @@ class BandMemberManager(models.Manager):
 def can_search_instrument(instance, user):
     return user and user.is_authenticated() or False
 
+
 class Instrument(models.Model):
     objects = InstrumentManager()
     name = models.CharField(max_length=64, unique=True)
@@ -39,7 +40,7 @@ class Instrument(models.Model):
         return (self.name,)
 
     def get_absolute_url(self):
-        return "http://en.wikipedia.org/wiki/%s" % self.name
+        return 'http://en.wikipedia.org/wiki/%s' % self.name
 
 
 class MusicGenre(models.Model):
@@ -57,10 +58,12 @@ class MusicGenre(models.Model):
 class Band(models.Model):
     objects = BandManager()
     name = models.CharField(max_length=100, unique=True)
-    genre = models.ForeignKey("MusicGenre", null=True, blank=True)
+    genre = models.ForeignKey('MusicGenre', null=True, blank=True)
 
     class Yaaac:
-        user_passes_test = lambda instance, u: True
+        def user_passes_test(instance, u):
+            return True
+
         allows_suggest_by = ['name', 'get_full_info']
 
     def __unicode__(self):
@@ -70,29 +73,31 @@ class Band(models.Model):
         return (self.name,)
 
     def get_full_info(self):
-        return u"%s (%s)" % (self.name, self.genre)
+        return '%s (%s)' % (self.name, self.genre)
 
 
 class BandMember(models.Model):
     objects = BandMemberManager()
     first_name = models.CharField(max_length=100)
     last_name = models.CharField(max_length=100)
-    band = models.ForeignKey("Band", null=True, blank=True)
-    favorite_instrument = models.ForeignKey("Instrument", null=True, blank=True)
+    band = models.ForeignKey('Band', null=True, blank=True)
+    favorite_instrument = models.ForeignKey('Instrument', null=True, blank=True)
     story = models.TextField(null=True, blank=True)
 
     class Meta:
         unique_together = (('first_name', 'last_name'),)
 
     class Yaaac:
-        user_passes_test = lambda instance, u: True
+        def user_passes_test(instance, u):
+            return True
+
         allows_suggest_by = ['get_full_name']
 
     def __unicode__(self):
-        return u"%s %s" % (self.first_name, self.last_name)
+        return '%s %s' % (self.first_name, self.last_name)
 
     def natural_key(self):
         return (self.first_name, self.last_name)
 
     def get_full_name(self):
-        return u"%s %s" % (self.first_name, self.last_name)
+        return '%s %s' % (self.first_name, self.last_name)

@@ -1,21 +1,19 @@
-from future import standard_library
-standard_library.install_aliases()
-from builtins import str
 import csv
-import decimal
 import datetime
+import decimal
 import zipfile
-
 from io import BytesIO
+
 from django.http import HttpResponse
 from django.shortcuts import _get_queryset
+
 from django_stachoutils import csv_utf8
 
 
 def macroman_text_response(data, filename=None, encode=True):
     if encode:
         data = data.encode('macroman')
-    response = HttpResponse(data, content_type="text/plain; charset=macintosh")
+    response = HttpResponse(data, content_type='text/plain; charset=macintosh')
     if filename:
         response['Content-Disposition'] = 'attachment; filename="%s"' % filename
     return response
@@ -24,7 +22,7 @@ def macroman_text_response(data, filename=None, encode=True):
 def encode_default(d):
     if isinstance(d, decimal.Decimal):
         return float(str(d))
-    elif isinstance(d, datetime.date) or isinstance(d, datetime.datetime):
+    elif isinstance(d, (datetime.date, datetime.datetime)):
         return d.isoformat()
     raise TypeError
 
@@ -49,7 +47,7 @@ def zip_response(files, filename):
     response['Content-Disposition'] = 'filename=%s' % filename
 
     buffer = BytesIO()
-    zip = zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED)
+    zip = zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED)
     for name, bytes in files:
         zip.writestr(name, bytes)
     zip.close()
@@ -60,7 +58,9 @@ def zip_response(files, filename):
     return response
 
 
-def csv_response(rows, filename, kwargs={'delimiter': ',', 'quoting': csv.QUOTE_ALL}):
+def csv_response(rows, filename, kwargs=None):
+    if kwargs is None:
+        kwargs = {'delimiter': ',', 'quoting': csv.QUOTE_ALL}
     response = HttpResponse(content_type='text/csv')
     response['Content-Disposition'] = 'attachment; filename="%s"' % filename
 

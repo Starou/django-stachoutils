@@ -1,31 +1,27 @@
-# -*- coding: utf-8 -*-
-
-from builtins import range
-from builtins import object
 from django import forms
 from django.forms.models import ModelFormMetaclass
 from django.utils.encoding import force_str
 from django.utils.html import conditional_escape
 from django.utils.safestring import mark_safe
-from future.utils import with_metaclass
-
 
 # http://djangosnippets.org/snippets/2248/
 
-class ModelFormOptions(object):
+
+class ModelFormOptions:
     def __init__(self, options=None):
         self.inlines = getattr(options, 'inlines', {})
 
 
 class ModelFormMetaclass(ModelFormMetaclass):
-    """ Ajoute les attributs self._forms.inlines """
+    """Ajoute les attributs self._forms.inlines"""
+
     def __new__(cls, name, bases, attrs):
-        new_class = super(ModelFormMetaclass, cls).__new__(cls, name, bases, attrs)
+        new_class = super().__new__(cls, name, bases, attrs)
         new_class._forms = ModelFormOptions(getattr(new_class, 'Forms', None))
         return new_class
 
 
-class ModelForm(with_metaclass(ModelFormMetaclass, forms.ModelForm)):
+class ModelForm(forms.ModelForm, metaclass=ModelFormMetaclass):
     """
     Add to ModelForm the ability to declare inline formsets.
 
@@ -86,18 +82,22 @@ class ModelForm(with_metaclass(ModelFormMetaclass, forms.ModelForm)):
     """
 
     def __init__(self, *args, **kwargs):
-        super(ModelForm, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         if hasattr(self._forms, 'inlines'):
             self.inlineformsets = {}
-            fset_initial = kwargs.get('initial', {}).get("_INLINES", {})
+            fset_initial = kwargs.get('initial', {}).get('_INLINES', {})
             for key, FormSet in self._forms.inlines.items():
                 initial = fset_initial.get(key, {})
-                self.inlineformsets[key] = FormSet(self.data or None, self.files or None,
-                                                   prefix=self._get_formset_prefix(key),
-                                                   initial=initial, instance=self.instance)
+                self.inlineformsets[key] = FormSet(
+                    self.data or None,
+                    self.files or None,
+                    prefix=self._get_formset_prefix(key),
+                    initial=initial,
+                    instance=self.instance,
+                )
 
     def save(self, *args, **kwargs):
-        instance = super(ModelForm, self).save(*args, **kwargs)
+        instance = super().save(*args, **kwargs)
         if hasattr(self._forms, 'inlines'):
             for fset in self.inlineformsets.values():
                 if not fset.has_changed():
@@ -106,12 +106,12 @@ class ModelForm(with_metaclass(ModelFormMetaclass, forms.ModelForm)):
         return instance
 
     def has_changed(self, *args, **kwargs):
-        has_changed = super(ModelForm, self).has_changed(*args, **kwargs)
+        has_changed = super().has_changed(*args, **kwargs)
         if has_changed:
             return True
         else:
             for fset in self.inlineformsets.values():
-                for i in range(0, fset.total_form_count()):
+                for i in range(fset.total_form_count()):
                     form = fset.forms[i]
                     if form.has_changed():
                         return True
@@ -120,15 +120,15 @@ class ModelForm(with_metaclass(ModelFormMetaclass, forms.ModelForm)):
     def _get_formset_prefix(self, key):
         formset_prefix = key.upper()
         if self.prefix:
-            formset_prefix = u'{}_{}'.format(self.prefix, formset_prefix)
+            formset_prefix = '{}_{}'.format(self.prefix, formset_prefix)
         return formset_prefix
 
     def _clean_form(self):
-        super(ModelForm, self)._clean_form()
-        for key, fset in self.inlineformsets.items():
+        super()._clean_form()
+        for _key, fset in self.inlineformsets.items():
             if any(fset.errors):
                 self._errors['_%s' % fset.prefix] = fset.non_form_errors()
-            for i in range(0, fset.total_form_count()):
+            for i in range(fset.total_form_count()):
                 f = fset.forms[i]
                 if not f.has_changed():
                     continue
@@ -141,15 +141,15 @@ class ModelForm(with_metaclass(ModelFormMetaclass, forms.ModelForm)):
 
     def labels_as_tr(self):
         out = []
-        for name in self.fields.keys():
+        for name in self.fields:
             bf = self[name]
             if bf.is_hidden:
                 continue
             if bf.label:
                 label = conditional_escape(force_str(bf.label))
-                label = bf.label_tag(label, label_suffix="") or ''
+                label = bf.label_tag(label, label_suffix='') or ''
             else:
                 label = ''
-            out.append(u"<th>%s</th>" % force_str(label))
+            out.append('<th>%s</th>' % force_str(label))
 
-        return mark_safe(u'<tr>%s</tr>' % ''.join(out))
+        return mark_safe('<tr>%s</tr>' % ''.join(out))

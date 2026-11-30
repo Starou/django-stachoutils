@@ -2,6 +2,7 @@ from django.core.paginator import EmptyPage
 from django.test import RequestFactory, TestCase
 
 from django_stachoutils import options
+
 from .models import Car
 
 
