@@ -8,6 +8,7 @@ select = ["E", "W", "F", "I", "UP", "B", "DJ", "C4", "SIM", "PIE"]
 ignore = [
     "UP031",  # printf-string-formatting: to be handled in a follow-up.
     "UP032",  # f-string: to be handled in a follow-up.
+    "SIM105",  # suppressible-exception: try/except/pass is clearer and keeps comments.
 ]
 
 [lint.per-file-ignores]
