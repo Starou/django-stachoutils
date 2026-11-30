@@ -24,8 +24,8 @@ THUMBOR_SERVER = 'http://my_thumbor.com:8888'
 THUMBOR_SERVER_EXTERNAL = THUMBOR_SERVER
 
 
-ADMINS=[('Some dude', 'admin@myproject.com')]
-EMAIL_SUBJECT_PREFIX='[Project Lambda]'
+ADMINS = [('Some dude', 'admin@myproject.com')]
+EMAIL_SUBJECT_PREFIX = '[Project Lambda]'
 EMAIL_BACKEND = 'django.core.mail.backends.dummy.EmailBackend'
 EMAIL_HOST = 'localhost'
 
@@ -42,20 +42,16 @@ LOGGING = {
             'level': 'ERROR',
             'class': 'django_stachoutils.log.NullHandler',
         },
-        'message': {
-            'level': 'WARNING',
-            'class': 'django_stachoutils.log.MessagelHandler',
-            'formatter': 'simple'
-        },
+        'message': {'level': 'WARNING', 'class': 'django_stachoutils.log.MessagelHandler', 'formatter': 'simple'},
         'mail_admins_buffered': {
             'level': 'INFO',
             'class': 'django_stachoutils.log.BufferingAdminEmailHandler',
-            'subject': "[MY PROJECT]",
+            'subject': '[MY PROJECT]',
         },
         'mail_admins': {
             'level': 'INFO',
             'class': 'django_stachoutils.log.AdminEmailHandler',
-            'subject': "[MY PROJECT]",
+            'subject': '[MY PROJECT]',
         },
     },
     'loggers': {
@@ -83,5 +79,5 @@ LOGGING = {
             'level': 'INFO',
             'propagate': True,
         },
-    }
+    },
 }

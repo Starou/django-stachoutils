@@ -1,53 +1,52 @@
-
 from django.contrib.admin.models import ADDITION, CHANGE, DELETION, LogEntry
 from django.contrib.contenttypes.models import ContentType
 from django.core.paginator import EmptyPage, InvalidPage, Paginator
 from django.utils.encoding import force_str
 
 
-def log_addition(request_or_user, obj, message="Creation"):
+def log_addition(request_or_user, obj, message='Creation'):
     user_id = request_or_user.user.pk if hasattr(request_or_user, 'user') else request_or_user.pk
     LogEntry.objects.log_action(
-        user_id         = user_id,
-        content_type_id = ContentType.objects.get_for_model(obj).pk,
-        object_id       = obj.pk,
-        object_repr     = force_str(obj),
-        action_flag     = ADDITION,
-        change_message  = message
+        user_id=user_id,
+        content_type_id=ContentType.objects.get_for_model(obj).pk,
+        object_id=obj.pk,
+        object_repr=force_str(obj),
+        action_flag=ADDITION,
+        change_message=message,
     )
 
 
 def log_change(request_or_user, obj, message):
     user_id = request_or_user.user.pk if hasattr(request_or_user, 'user') else request_or_user.pk
     LogEntry.objects.log_action(
-        user_id         = user_id,
-        content_type_id = ContentType.objects.get_for_model(obj).pk,
-        object_id       = obj.pk,
-        object_repr     = force_str(obj),
-        action_flag     = CHANGE,
-        change_message  = message
+        user_id=user_id,
+        content_type_id=ContentType.objects.get_for_model(obj).pk,
+        object_id=obj.pk,
+        object_repr=force_str(obj),
+        action_flag=CHANGE,
+        change_message=message,
     )
 
 
 def log_deletion(request_or_user, obj, object_repr):
     user_id = request_or_user.user.pk if hasattr(request_or_user, 'user') else request_or_user.pk
     LogEntry.objects.log_action(
-        user_id         = user_id,
-        content_type_id = ContentType.objects.get_for_model(obj).pk,
-        object_id       = obj.pk,
-        object_repr     = object_repr,
-        action_flag     = DELETION
+        user_id=user_id,
+        content_type_id=ContentType.objects.get_for_model(obj).pk,
+        object_id=obj.pk,
+        object_repr=object_repr,
+        action_flag=DELETION,
     )
 
 
 def log_change_for_user(user, obj, message):
     LogEntry.objects.log_action(
-        user_id         = user.pk,
-        content_type_id = ContentType.objects.get_for_model(obj).pk,
-        object_id       = obj.pk,
-        object_repr     = force_str(obj),
-        action_flag     = CHANGE,
-        change_message  = message
+        user_id=user.pk,
+        content_type_id=ContentType.objects.get_for_model(obj).pk,
+        object_id=obj.pk,
+        object_repr=force_str(obj),
+        action_flag=CHANGE,
+        change_message=message,
     )
 
 
@@ -68,7 +67,7 @@ def logs_for_forms(mode, request_or_user, obj, forms):
 
 
 def _log_for_forms(form, prefix=''):
-    """ Fonction récursive, jusqu'à 3 niveaux. """
+    """Fonction récursive, jusqu'à 3 niveaux."""
 
     msg = ''
     if hasattr(form, 'changed_data') and form.changed_data:
@@ -77,10 +76,10 @@ def _log_for_forms(form, prefix=''):
         for formset_form in form.forms:
             # Dans le cas d'un niveau de récursion 3, le prefix souhaité
             # est celui du second niveau.
-            msg += _log_for_forms(formset_form, prefix or f"[{formset_form.instance}]: ")
+            msg += _log_for_forms(formset_form, prefix or f'[{formset_form.instance}]: ')
             if hasattr(formset_form, 'inlineformsets'):
                 for inlineformset in formset_form.inlineformsets.values():
-                    msg += _log_for_forms(inlineformset, f"[{formset_form.instance}]: ")
+                    msg += _log_for_forms(inlineformset, f'[{formset_form.instance}]: ')
     return msg
 
 

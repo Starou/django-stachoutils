@@ -39,16 +39,18 @@ ALWAYS_MIDDLEWARE_CLASSES = (
     'django.contrib.messages.middleware.MessageMiddleware',
 )
 
-MIDDLEWARE_ATTR = "MIDDLEWARE"
+MIDDLEWARE_ATTR = 'MIDDLEWARE'
 
 
 def get_test_modules():
     modules = []
     for f in os.listdir(RUNTESTS_DIR):
-        if ('.' in f or
-                os.path.basename(f) in SUBDIRS_TO_SKIP or
-                os.path.isfile(f) or
-                not os.path.exists(os.path.join(f, '__init__.py'))):
+        if (
+            '.' in f
+            or os.path.basename(f) in SUBDIRS_TO_SKIP
+            or os.path.isfile(f)
+            or not os.path.exists(os.path.join(f, '__init__.py'))
+        ):
             continue
         modules.append(f)
     return modules
@@ -57,7 +59,7 @@ def get_test_modules():
 def setup(verbosity, test_labels):
     state = {
         'INSTALLED_APPS': settings.INSTALLED_APPS,
-        'ROOT_URLCONF': getattr(settings, "ROOT_URLCONF", ""),
+        'ROOT_URLCONF': getattr(settings, 'ROOT_URLCONF', ''),
         'TEMPLATES': settings.TEMPLATES,
         'LANGUAGE_CODE': settings.LANGUAGE_CODE,
         'STATIC_URL': settings.STATIC_URL,
@@ -70,22 +72,23 @@ def setup(verbosity, test_labels):
     settings.ROOT_URLCONF = 'urls'
     settings.STATIC_URL = '/static/'
     settings.STATIC_ROOT = ''
-    settings.TEMPLATES = [{
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [os.path.join(RUNTESTS_DIR, TEST_TEMPLATE_DIR)],
-        'APP_DIRS': True,
-        'OPTIONS': {
-            'context_processors': [
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
-                'django.template.context_processors.debug',
-                'django.template.context_processors.i18n',
-                'django.template.context_processors.media',
-                'django.template.context_processors.static',
-            ],
-        },
-
-    }]
+    settings.TEMPLATES = [
+        {
+            'BACKEND': 'django.template.backends.django.DjangoTemplates',
+            'DIRS': [os.path.join(RUNTESTS_DIR, TEST_TEMPLATE_DIR)],
+            'APP_DIRS': True,
+            'OPTIONS': {
+                'context_processors': [
+                    'django.contrib.auth.context_processors.auth',
+                    'django.contrib.messages.context_processors.messages',
+                    'django.template.context_processors.debug',
+                    'django.template.context_processors.i18n',
+                    'django.template.context_processors.media',
+                    'django.template.context_processors.static',
+                ],
+            },
+        }
+    ]
     settings.LANGUAGE_CODE = 'en'
     settings.SITE_ID = 1
     setattr(settings, MIDDLEWARE_ATTR, ALWAYS_MIDDLEWARE_CLASSES)
@@ -102,7 +105,7 @@ def setup(verbosity, test_labels):
     django.setup()
 
     # Load the test model apps.
-    modules = get_test_modules() if not test_labels else {label.split(".")[0] for label in test_labels}
+    modules = get_test_modules() if not test_labels else {label.split('.')[0] for label in test_labels}
 
     for module_label in modules:
         settings.INSTALLED_APPS.append(module_label)
@@ -130,20 +133,29 @@ def django_tests(verbosity, test_labels):
     return failures
 
 
-if __name__ == "__main__":
-    parser = ArgumentParser(description="Run the Django test suite.")
+if __name__ == '__main__':
+    parser = ArgumentParser(description='Run the Django test suite.')
     parser.add_argument(
-        'modules', nargs='*', metavar='module',
+        'modules',
+        nargs='*',
+        metavar='module',
         help='Optional path(s) to test modules; e.g. "autocomplete" or '
-        '"utils.tests.UtilsTest.test_clean_fieldname_prefix".')
+        '"utils.tests.UtilsTest.test_clean_fieldname_prefix".',
+    )
     parser.add_argument(
-        '-v', '--verbosity', default=1, type=int, choices=[0, 1, 2, 3],
-        help='Verbosity level; 0=minimal output, 1=normal output, 2=all output')
+        '-v',
+        '--verbosity',
+        default=1,
+        type=int,
+        choices=[0, 1, 2, 3],
+        help='Verbosity level; 0=minimal output, 1=normal output, 2=all output',
+    )
     parser.add_argument(
         '--liveserver',
         help='Overrides the default address where the live server (used with '
-             'LiveServerTestCase) is expected to run from. The default value '
-             'is localhost:8081.')
+        'LiveServerTestCase) is expected to run from. The default value '
+        'is localhost:8081.',
+    )
     options = parser.parse_args()
 
     # Allow including a trailing slash on app_labels for tab completion convenience

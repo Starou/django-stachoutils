@@ -13,7 +13,7 @@ from django_stachoutils import csv_utf8
 def macroman_text_response(data, filename=None, encode=True):
     if encode:
         data = data.encode('macroman')
-    response = HttpResponse(data, content_type="text/plain; charset=macintosh")
+    response = HttpResponse(data, content_type='text/plain; charset=macintosh')
     if filename:
         response['Content-Disposition'] = 'attachment; filename="%s"' % filename
     return response
@@ -47,7 +47,7 @@ def zip_response(files, filename):
     response['Content-Disposition'] = 'filename=%s' % filename
 
     buffer = BytesIO()
-    zip = zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED)
+    zip = zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED)
     for name, bytes in files:
         zip.writestr(name, bytes)
     zip.close()

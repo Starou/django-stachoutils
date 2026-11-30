@@ -1,4 +1,3 @@
-
 from django import forms
 from django.forms.models import ModelFormMetaclass
 from django.shortcuts import get_object_or_404
@@ -10,11 +9,12 @@ NESTED_NON_FIELD_ERRORS = '__nested__'
 class NestedModelFormOptions:
     def __init__(self, options=None):
         self.Form = getattr(options, 'form', None)  # Class.
-        self.fk = getattr(options, 'fk', None)      # fk name.
+        self.fk = getattr(options, 'fk', None)  # fk name.
 
 
 class NestedModelFormMetaclass(ModelFormMetaclass):
-    """ Ajoute les attributs self._nested.Form et self._nested.fk"""
+    """Ajoute les attributs self._nested.Form et self._nested.fk"""
+
     def __new__(cls, name, bases, attrs):
         new_class = super().__new__(cls, name, bases, attrs)
         # Declarez une class Nested.
@@ -42,8 +42,9 @@ class NestedModelForm(with_metaclass(NestedModelFormMetaclass, forms.ModelForm))
 
     def _init_nested_form(self, instance, initial):
         prefix = '%s_%s' % (self.prefix, self._nested.fk.upper())
-        self.nested_form = self._nested.Form(self.data or None, self.files or None,
-                                             prefix=prefix, initial=initial, instance=instance)
+        self.nested_form = self._nested.Form(
+            self.data or None, self.files or None, prefix=prefix, initial=initial, instance=instance
+        )
         self.forms.append(self.nested_form)
 
     def _get_errors(self):
@@ -58,6 +59,7 @@ class NestedModelForm(with_metaclass(NestedModelFormMetaclass, forms.ModelForm))
             if nested_errors:
                 self._errors[NESTED_NON_FIELD_ERRORS] = self.nested_form.non_field_errors()
         return self._errors
+
     errors = property(_get_errors)
 
     def _get_non_nested_errors(self):
@@ -66,6 +68,7 @@ class NestedModelForm(with_metaclass(NestedModelFormMetaclass, forms.ModelForm))
             if NESTED_NON_FIELD_ERRORS in self._non_nested_errors:
                 del self._non_nested_errors[NESTED_NON_FIELD_ERRORS]
         return self._non_nested_errors
+
     non_nested_errors = property(_get_non_nested_errors)
 
     def has_changed(self, *args, **kwargs):

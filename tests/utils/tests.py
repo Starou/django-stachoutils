@@ -1,4 +1,3 @@
-
 import os
 from datetime import datetime
 from pathlib import Path
@@ -17,40 +16,38 @@ class UtilsTest(SimpleTestCase):
         self.assertEqual(utils.format_datetime(datetime(2017, 1, 31, 16, 58, 33), date=False), '4:58 p.m.')
 
     def test_format_number(self):
-        self.assertEqual(utils.format_number(2312), "2,312")
-        self.assertEqual(utils.format_number(2312, " "), "2 312")
-        self.assertEqual(utils.format_number(), "")
+        self.assertEqual(utils.format_number(2312), '2,312')
+        self.assertEqual(utils.format_number(2312, ' '), '2 312')
+        self.assertEqual(utils.format_number(), '')
 
     def test_truncate_chars(self):
-        self.assertEqual(utils.truncate_chars("A quick brown fox jumps", 7), "A quick...")
-        self.assertEqual(utils.truncate_chars("¿ Holà señor, como estas ?", 12), "¿ Holà señor...")
+        self.assertEqual(utils.truncate_chars('A quick brown fox jumps', 7), 'A quick...')
+        self.assertEqual(utils.truncate_chars('¿ Holà señor, como estas ?', 12), '¿ Holà señor...')
 
     def test_strip_accents(self):
-        self.assertEqual(utils.strip_accents("Midi-Pyrénées"), 'Midi-Pyrenees')
+        self.assertEqual(utils.strip_accents('Midi-Pyrénées'), 'Midi-Pyrenees')
 
     def test_format_xml_entity(self):
         self.assertEqual(utils.format_xml_entity("Côtes d'Armor"), b'COTES-D-ARMOR')
 
     def test_latin1_safe_xml_encode(self):
-        self.assertEqual(utils.latin1_safe_xml_encode("ϟϟ"), '&#991;&#991;')
+        self.assertEqual(utils.latin1_safe_xml_encode('ϟϟ'), '&#991;&#991;')
 
     def test_clean_lettrine(self):
-        self.assertEqual(utils.clean_lettrine("P aris. Superbe appartement"),
-                         "Paris. Superbe appartement")
-        self.assertEqual(utils.clean_lettrine("A 2 pas de la Seine"),
-                         "A 2 pas de la Seine")
+        self.assertEqual(utils.clean_lettrine('P aris. Superbe appartement'), 'Paris. Superbe appartement')
+        self.assertEqual(utils.clean_lettrine('A 2 pas de la Seine'), 'A 2 pas de la Seine')
 
     def test_int_to_roman(self):
-        self.assertEqual(utils.int_to_roman(13), "XIII")
+        self.assertEqual(utils.int_to_roman(13), 'XIII')
 
     def test_filter_non_printable(self):
-        self.assertEqual(utils.filter_non_printable("This is ϞϞ !\x04"), "This is ϞϞ !")
+        self.assertEqual(utils.filter_non_printable('This is ϞϞ !\x04'), 'This is ϞϞ !')
 
     def test_camelize(self):
-        self.assertEqual(utils.camelize("this is a string"), "This Is A String")
+        self.assertEqual(utils.camelize('this is a string'), 'This Is A String')
 
     def test_urldecode(self):
-        self.assertEqual(utils.urldecode("?foo=1&bar=2"), {"foo": "1", "bar": "2"})
+        self.assertEqual(utils.urldecode('?foo=1&bar=2'), {'foo': '1', 'bar': '2'})
 
     def test_files_are_equal(self):
         image1 = os.path.join(settings.MEDIA_ROOT, 'jardin.jpg')
@@ -76,6 +73,7 @@ class UtilsTest(SimpleTestCase):
         def mess_with_the_data(func):
             def new_function(a, b):
                 return func(a**2, b**2)
+
             return new_function
 
         @mess_with_the_data

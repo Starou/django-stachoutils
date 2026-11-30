@@ -1,4 +1,3 @@
-
 from django.db import models
 
 
@@ -13,9 +12,10 @@ class Car(models.Model):
         return self.name
 
     def get_absolute_url(self):
-        return "cars/{}/".format(self.pk)
+        return 'cars/{}/'.format(self.pk)
 
     def price_html(self):
         return '<em>{}</em>€'.format(self.price)
+
     price_html.allow_tags = True
     price.short_description = 'price'

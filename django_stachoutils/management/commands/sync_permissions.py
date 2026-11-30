@@ -4,6 +4,7 @@ from django.db.models import get_app, get_models
 
 # http://djangosnippets.org/snippets/2398/
 
+
 class Command(BaseCommand):
     args = '<app app ...>'
     help = 'reloads permissions for specified apps, or all apps if no args are specified'

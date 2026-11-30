@@ -1,4 +1,3 @@
-
 import hashlib
 import re
 import unicodedata
@@ -30,6 +29,7 @@ def format_number(value=None, separator=','):
         if len(s) <= 3:
             return s
         return split_thousands(s[:-3]) + separator + s[-3:]
+
     return split_thousands(str(value))
 
 
@@ -42,7 +42,7 @@ def latin1_safe_xml_encode(txt):
     return str(txt.encode('latin-1', 'xmlcharrefreplace'), 'latin-1')
 
 
-xml_entity_table = bytes.maketrans(b' \'', b'--')
+xml_entity_table = bytes.maketrans(b" '", b'--')
 
 
 def format_xml_entity(txt):
@@ -59,7 +59,7 @@ def truncate_chars(s, num):
     return txt
 
 
-rx_lettrine = re.compile(r"(\w)(\s)([\w-]+)([,.]{0,1}\s.*)", re.UNICODE | re.IGNORECASE)
+rx_lettrine = re.compile(r'(\w)(\s)([\w-]+)([,.]{0,1}\s.*)', re.UNICODE | re.IGNORECASE)
 
 
 def clean_lettrine(txt):
@@ -68,7 +68,12 @@ def clean_lettrine(txt):
     if match:
         match = match.groups()
         supp_premier_espace = True
-        if match[0] == 'A' and match[2] not in ('u', 'ux', 'vec', 'utour',):
+        if match[0] == 'A' and match[2] not in (
+            'u',
+            'ux',
+            'vec',
+            'utour',
+        ):
             supp_premier_espace = False
         if supp_premier_espace:
             txt = rx_lettrine.sub(r'\1\3\4', txt)
@@ -82,9 +87,22 @@ def clean_lettrine(txt):
 # see also: http://en.wikipedia.org/wiki/Roman_numerals
 # tested with Python24       vegaseat        25jan2007
 def int_to_roman(number):
-    numerals = {1: "I", 4: "IV", 5: "V", 9: "IX", 10: "X", 40: "XL",
-                50: "L", 90: "XC", 100: "C", 400: "CD", 500: "D", 900: "CM", 1000: "M"}
-    result = ""
+    numerals = {
+        1: 'I',
+        4: 'IV',
+        5: 'V',
+        9: 'IX',
+        10: 'X',
+        40: 'XL',
+        50: 'L',
+        90: 'XC',
+        100: 'C',
+        400: 'CD',
+        500: 'D',
+        900: 'CM',
+        1000: 'M',
+    }
+    result = ''
     for value, numeral in sorted(numerals.items(), reverse=True):
         while number >= value:
             result += numeral
@@ -93,7 +111,10 @@ def int_to_roman(number):
 
 
 # Inspired by http://stackoverflow.com/questions/92438/stripping-non-printable-characters-from-a-string-in-python
-non_printable_re = re.compile('[%s]' % re.escape(''.join(map(chr, list(range(9)) + list(range(11, 13)) + list(range(14, 32)) + list(range(127, 160))))))
+non_printable_re = re.compile(
+    '[%s]'
+    % re.escape(''.join(map(chr, list(range(9)) + list(range(11, 13)) + list(range(14, 32)) + list(range(127, 160)))))
+)
 
 
 def filter_non_printable(txt):
@@ -110,7 +131,7 @@ def files_are_equal(f1, f2):
 
 def _digest_file(f, chunk_size=8192):
     md5 = hashlib.md5()
-    for chunk in iter(lambda: f.read(chunk_size), b""):
+    for chunk in iter(lambda: f.read(chunk_size), b''):
         md5.update(chunk)
     f.seek(0)
     return md5.digest()
@@ -118,7 +139,7 @@ def _digest_file(f, chunk_size=8192):
 
 def urldecode(url):
     out = {}
-    get_params = (url.split('?')[1:] or [None])
+    get_params = url.split('?')[1:] or [None]
     if get_params[0]:
         for param in get_params[0].split('&'):
             k, v = param.split('=')

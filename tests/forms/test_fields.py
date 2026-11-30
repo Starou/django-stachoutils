@@ -1,4 +1,3 @@
-
 import os
 import shutil
 import tempfile
@@ -14,8 +13,7 @@ from .models import House, Person
 
 
 class PersonForm(forms.ModelForm):
-    house = ImageModelChoiceField(related_fieldname="photo",
-                                  queryset=House.objects.all())
+    house = ImageModelChoiceField(related_fieldname='photo', queryset=House.objects.all())
 
     class Meta:
         model = Person
@@ -25,8 +23,8 @@ class PersonForm(forms.ModelForm):
 class FieldsTest(TestCase):
     @classmethod
     def setUpTestData(cls):
-        cls.h1 = House.objects.create(address="12, rue de la Paix", city="Paris")
-        cls.h2 = House.objects.create(address="4, rue du Cherche-Midi", city="Paris")
+        cls.h1 = House.objects.create(address='12, rue de la Paix', city='Paris')
+        cls.h2 = House.objects.create(address='4, rue du Cherche-Midi', city='Paris')
 
     def setUp(self):
         self.tmp_media_root = tempfile.mkdtemp()
@@ -68,23 +66,18 @@ class FieldsTest(TestCase):
                 </div>
               </td>
             </tr>
-            """
+            """,
         )
 
     def test_bound_image_model_choice_field(self):
-        form = PersonForm({'name': 'Stan',
-                           'lastname': 'Guerra',
-                           'gender': 'male'})
+        form = PersonForm({'name': 'Stan', 'lastname': 'Guerra', 'gender': 'male'})
         self.assertFalse(form.is_valid())
 
         old_media_root = settings.MEDIA_ROOT
         with self.settings(MEDIA_ROOT=self.tmp_media_root):
-            with open(os.path.join(old_media_root, "1st_Saab_9-3_SE.jpg"), mode="rb") as f:
-                self.h1.photo.save("some pic", ImageFile(f))
-            form = PersonForm({'name': 'Stan',
-                               'lastname': 'Guerra',
-                               'gender': 'male',
-                               'house': self.h1.pk})
+            with open(os.path.join(old_media_root, '1st_Saab_9-3_SE.jpg'), mode='rb') as f:
+                self.h1.photo.save('some pic', ImageFile(f))
+            form = PersonForm({'name': 'Stan', 'lastname': 'Guerra', 'gender': 'male', 'house': self.h1.pk})
             self.assertHTMLEqual(
                 form.as_table(),
                 """
@@ -123,7 +116,7 @@ class FieldsTest(TestCase):
                     </div>
                   </td>
                 </tr>
-                """.format(settings.MEDIA_URL)
+                """.format(settings.MEDIA_URL),
             )
             self.assertTrue(form.is_valid())
             form.save()

@@ -1,4 +1,3 @@
-
 from django import forms
 from django.forms.models import ModelFormMetaclass
 from django.utils.encoding import force_str
@@ -8,13 +7,15 @@ from future.utils import with_metaclass
 
 # http://djangosnippets.org/snippets/2248/
 
+
 class ModelFormOptions:
     def __init__(self, options=None):
         self.inlines = getattr(options, 'inlines', {})
 
 
 class ModelFormMetaclass(ModelFormMetaclass):
-    """ Ajoute les attributs self._forms.inlines """
+    """Ajoute les attributs self._forms.inlines"""
+
     def __new__(cls, name, bases, attrs):
         new_class = super().__new__(cls, name, bases, attrs)
         new_class._forms = ModelFormOptions(getattr(new_class, 'Forms', None))
@@ -85,12 +86,16 @@ class ModelForm(with_metaclass(ModelFormMetaclass, forms.ModelForm)):
         super().__init__(*args, **kwargs)
         if hasattr(self._forms, 'inlines'):
             self.inlineformsets = {}
-            fset_initial = kwargs.get('initial', {}).get("_INLINES", {})
+            fset_initial = kwargs.get('initial', {}).get('_INLINES', {})
             for key, FormSet in self._forms.inlines.items():
                 initial = fset_initial.get(key, {})
-                self.inlineformsets[key] = FormSet(self.data or None, self.files or None,
-                                                   prefix=self._get_formset_prefix(key),
-                                                   initial=initial, instance=self.instance)
+                self.inlineformsets[key] = FormSet(
+                    self.data or None,
+                    self.files or None,
+                    prefix=self._get_formset_prefix(key),
+                    initial=initial,
+                    instance=self.instance,
+                )
 
     def save(self, *args, **kwargs):
         instance = super().save(*args, **kwargs)
@@ -143,9 +148,9 @@ class ModelForm(with_metaclass(ModelFormMetaclass, forms.ModelForm)):
                 continue
             if bf.label:
                 label = conditional_escape(force_str(bf.label))
-                label = bf.label_tag(label, label_suffix="") or ''
+                label = bf.label_tag(label, label_suffix='') or ''
             else:
                 label = ''
-            out.append("<th>%s</th>" % force_str(label))
+            out.append('<th>%s</th>' % force_str(label))
 
         return mark_safe('<tr>%s</tr>' % ''.join(out))

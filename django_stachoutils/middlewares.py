@@ -1,5 +1,3 @@
-
-
 # https://gist.github.com/sidmitra/646372
 class ExceptionUserInfoMiddleware:
     def __init__(self, get_response=None):

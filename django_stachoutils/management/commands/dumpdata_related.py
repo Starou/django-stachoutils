@@ -1,5 +1,3 @@
-
-
 import contextlib
 from collections import OrderedDict
 
@@ -10,20 +8,56 @@ from django.db import DEFAULT_DB_ALIAS, router
 
 
 class Command(BaseCommand):
-    help = ("Output the contents of the database as a fixture of the given "
-            "format (using each model's default manager unless --all is "
-            "specified).")
+    help = (
+        'Output the contents of the database as a fixture of the given '
+        "format (using each model's default manager unless --all is "
+        'specified).'
+    )
 
     def add_arguments(self, parser):
-        parser.add_argument('app_labels', nargs="*", help='[app_label app_label.ModelName ...]')
-        parser.add_argument('--format', default="json", help='Specifies the output serialization format for fixtures.')
-        parser.add_argument('--indent', type=int, default=None, help='Specifies the indent level to use when pretty-printing output')
-        parser.add_argument('--database', default=DEFAULT_DB_ALIAS, help='Nominates a specific database to dump fixtures from. Defaults to the "default" database.')
-        parser.add_argument('--exclude', action='append', default=[], help='An appname or appname.ModelName to exclude (use multiple --exclude to exclude multiple apps/models).')
-        parser.add_argument('--natural-foreign', action='store_true', dest='use_natural_foreign_keys', default=False, help='Use natural foreign keys if they are available.')
-        parser.add_argument('--natural-primary', action='store_true', dest='use_natural_primary_keys', default=False, help='Use natural primary keys if they are available.')
-        parser.add_argument('-a', '--all', action='store_true', dest='use_base_manager', default=False, help="Use Django's base manager to dump all models stored in the database, including those that would otherwise be filtered or modified by a custom manager.")
-        parser.add_argument('--pks', dest='primary_keys', help="Only dump objects with given primary keys. Accepts a comma separated list of keys. This option will only work when you specify one model.")
+        parser.add_argument('app_labels', nargs='*', help='[app_label app_label.ModelName ...]')
+        parser.add_argument('--format', default='json', help='Specifies the output serialization format for fixtures.')
+        parser.add_argument(
+            '--indent', type=int, default=None, help='Specifies the indent level to use when pretty-printing output'
+        )
+        parser.add_argument(
+            '--database',
+            default=DEFAULT_DB_ALIAS,
+            help='Nominates a specific database to dump fixtures from. Defaults to the "default" database.',
+        )
+        parser.add_argument(
+            '--exclude',
+            action='append',
+            default=[],
+            help='An appname or appname.ModelName to exclude (use multiple --exclude to exclude multiple apps/models).',
+        )
+        parser.add_argument(
+            '--natural-foreign',
+            action='store_true',
+            dest='use_natural_foreign_keys',
+            default=False,
+            help='Use natural foreign keys if they are available.',
+        )
+        parser.add_argument(
+            '--natural-primary',
+            action='store_true',
+            dest='use_natural_primary_keys',
+            default=False,
+            help='Use natural primary keys if they are available.',
+        )
+        parser.add_argument(
+            '-a',
+            '--all',
+            action='store_true',
+            dest='use_base_manager',
+            default=False,
+            help="Use Django's base manager to dump all models stored in the database, including those that would otherwise be filtered or modified by a custom manager.",
+        )
+        parser.add_argument(
+            '--pks',
+            dest='primary_keys',
+            help='Only dump objects with given primary keys. Accepts a comma separated list of keys. This option will only work when you specify one model.',
+        )
         parser.add_argument('-o', '--output', default=None, help='Specifies file to which the output is written.')
         parser.add_argument('--related')
 
@@ -64,14 +98,15 @@ class Command(BaseCommand):
 
         if len(app_labels) == 0:
             if primary_keys:
-                raise CommandError("You can only use --pks option with one model")
+                raise CommandError('You can only use --pks option with one model')
             app_list = OrderedDict(
-                (app_config, None) for app_config in apps.get_app_configs()
+                (app_config, None)
+                for app_config in apps.get_app_configs()
                 if app_config.models_module is not None and app_config not in excluded_apps
             )
         else:
             if len(app_labels) > 1 and primary_keys:
-                raise CommandError("You can only use --pks option with one model")
+                raise CommandError('You can only use --pks option with one model')
             app_list = OrderedDict()
             for label in app_labels:
                 try:
@@ -79,13 +114,13 @@ class Command(BaseCommand):
                     try:
                         app_config = apps.get_app_config(app_label)
                     except LookupError:
-                        raise CommandError("Unknown application: %s" % app_label) from None
+                        raise CommandError('Unknown application: %s' % app_label) from None
                     if app_config.models_module is None or app_config in excluded_apps:
                         continue
                     try:
                         model = app_config.get_model(model_label)
                     except LookupError:
-                        raise CommandError("Unknown model: %s.%s" % (app_label, model_label)) from None
+                        raise CommandError('Unknown model: %s.%s' % (app_label, model_label)) from None
 
                     app_list_value = app_list.setdefault(app_config, [])
 
@@ -96,19 +131,19 @@ class Command(BaseCommand):
                         app_list_value.append(model)
                 except ValueError:
                     if primary_keys:
-                        raise CommandError("You can only use --pks option with one model") from None
+                        raise CommandError('You can only use --pks option with one model') from None
                     # This is just an app - no model qualifier
                     app_label = label
                     try:
                         app_config = apps.get_app_config(app_label)
                     except LookupError:
-                        raise CommandError("Unknown application: %s" % app_label) from None
+                        raise CommandError('Unknown application: %s' % app_label) from None
                     if app_config.models_module is None or app_config in excluded_apps:
                         continue
                     app_list[app_config] = None
 
         if related and (len(app_list) != 1 or len(list(app_list.values())[0]) != 1):
-            raise CommandError("you can only use --related option with one model")
+            raise CommandError('you can only use --related option with one model')
 
         # Check that the serialization format exists; this is a shortcut to
         # avoid collating all the objects and _then_ failing.
@@ -118,7 +153,7 @@ class Command(BaseCommand):
             except serializers.SerializerDoesNotExist:
                 pass
 
-            raise CommandError("Unknown serialization format: %s" % format)
+            raise CommandError('Unknown serialization format: %s' % format)
 
         def get_objects():
             # Collate the objects to be serialized.
@@ -151,23 +186,24 @@ class Command(BaseCommand):
             rel_objs = [obj]
             for i, fieldname in enumerate(expressions):
                 last_iteration = (i == (nb_expressions - 1)) and True or False
-                rel_objs = [getattr(rel_obj, fieldname) for rel_obj in rel_objs
-                            if getattr(rel_obj, fieldname)]
+                rel_objs = [getattr(rel_obj, fieldname) for rel_obj in rel_objs if getattr(rel_obj, fieldname)]
                 # FK is null, don't go any further.
                 if not rel_objs:
                     return rel_objs
                 # M2M.
-                if hasattr(rel_objs[0], "all"):
+                if hasattr(rel_objs[0], 'all'):
                     rel_objs = [rel for rel_obj in rel_objs for rel in rel_obj.all()]
-                    if use_natural_foreign_keys and last_iteration and \
-                       hasattr(obj, 'natural_key') and len(rel_objs):
+                    if use_natural_foreign_keys and last_iteration and hasattr(obj, 'natural_key') and len(rel_objs):
                         # Search a potential FK to main object. If such
                         # relation exists, obj is inserted to respect the
                         # dependency order.
                         rel_obj = rel_objs[0]
                         for field in rel_obj._meta.fields:
-                            if field.remote_field and field.remote_field.model == obj.__class__ and \
-                               getattr(rel_obj, field.name) == obj:
+                            if (
+                                field.remote_field
+                                and field.remote_field.model == obj.__class__
+                                and getattr(rel_obj, field.name) == obj
+                            ):
                                 rel_objs.insert(0, obj)
                                 break
 
@@ -175,19 +211,22 @@ class Command(BaseCommand):
                 if len(rel_objs) and last_iteration:
                     parents = rel_objs[0]._meta.get_parent_list()
                     if parents:
-                        parents = [parent.objects.get(pk=rel.pk)
-                                   for rel in rel_objs for parent in parents]
+                        parents = [parent.objects.get(pk=rel.pk) for rel in rel_objs for parent in parents]
                         rel_objs = parents + rel_objs
             return rel_objs
 
         try:
             self.stdout.ending = None
             with open(output, 'w') if output else contextlib.nullcontext(self.stdout) as stream:
-                serializers.serialize(format, get_objects(), indent=indent,
-                                      use_natural_foreign_keys=use_natural_foreign_keys,
-                                      use_natural_primary_keys=use_natural_primary_keys,
-                                      stream=stream)
+                serializers.serialize(
+                    format,
+                    get_objects(),
+                    indent=indent,
+                    use_natural_foreign_keys=use_natural_foreign_keys,
+                    use_natural_primary_keys=use_natural_primary_keys,
+                    stream=stream,
+                )
         except Exception as e:
             if show_traceback:
                 raise
-            raise CommandError("Unable to serialize database: %s" % e) from e
+            raise CommandError('Unable to serialize database: %s' % e) from e
