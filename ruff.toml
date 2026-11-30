@@ -12,7 +12,8 @@ ignore = [
 ]
 
 [lint.per-file-ignores]
-"tests/**" = ["DJ001", "DJ008", "DJ012"]
+# E501: tests embed expected HTML / bytes output verbatim.
+"tests/**" = ["DJ001", "DJ008", "DJ012", "E501"]
 
 [format]
 quote-style = "single"

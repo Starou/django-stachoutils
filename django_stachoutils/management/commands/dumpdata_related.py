@@ -51,12 +51,18 @@ class Command(BaseCommand):
             action='store_true',
             dest='use_base_manager',
             default=False,
-            help="Use Django's base manager to dump all models stored in the database, including those that would otherwise be filtered or modified by a custom manager.",
+            help=(
+                "Use Django's base manager to dump all models stored in the database, "
+                'including those that would otherwise be filtered or modified by a custom manager.'
+            ),
         )
         parser.add_argument(
             '--pks',
             dest='primary_keys',
-            help='Only dump objects with given primary keys. Accepts a comma separated list of keys. This option will only work when you specify one model.',
+            help=(
+                'Only dump objects with given primary keys. Accepts a comma separated list of keys. '
+                'This option will only work when you specify one model.'
+            ),
         )
         parser.add_argument('-o', '--output', default=None, help='Specifies file to which the output is written.')
         parser.add_argument('--related')
