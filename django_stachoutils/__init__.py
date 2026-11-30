@@ -1,4 +1,3 @@
-from __future__ import unicode_literals
 
 from builtins import chr, map, range, str
 from urllib.parse import unquote
