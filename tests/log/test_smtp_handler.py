@@ -4,7 +4,7 @@ from django_stachoutils.log import BufferingSMTPHandler
 try:
     from unittest import mock
 except:
-    import mock
+    from unittest import mock
 
 
 class BufferingSMTPHandlerTest(TestCase):
