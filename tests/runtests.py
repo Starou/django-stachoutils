@@ -105,7 +105,7 @@ def setup(verbosity, test_labels):
     if not test_labels:
         modules = get_test_modules()
     else:
-        modules = set([label.split(".")[0] for label in test_labels])
+        modules = {label.split(".")[0] for label in test_labels}
 
     for module_label in modules:
         settings.INSTALLED_APPS.append(module_label)
