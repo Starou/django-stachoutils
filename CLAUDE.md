@@ -44,11 +44,13 @@ changes must work on both. The `Vagrantfile` provides an equivalent environment.
 
 ## Conventions
 
-- PEP8; existing code is a mix of English and French (comments, docstrings, user
+- Code must pass `ruff check` and `ruff format --check` (config in `ruff.toml`, run from
+  the repository root; CI enforces both). A `.claude/` PostToolUse hook formats and lints
+  each edited `.py` file.
+- Existing code is a mix of English and French (comments, docstrings, user
   messages such as "Veuillez sélectionner une action"). Match the surrounding file.
-- Legacy Python 2 compatibility shims (`from builtins import ...`, `future.utils.with_metaclass`)
-  are still present; don't spread them to new code, but don't do drive-by removals either:
-  a dedicated cleanup pass is planned.
+- A few Python 2 shims remain (`future.utils.with_metaclass`, `past.builtins.basestring`,
+  `from builtins import str as text`), hence the `future` dependency; don't spread them to new code.
 - Commit messages are short, imperative, often prefixed by the area (`Generic List: …`, `options._log_for_forms(): …`).
 - Releases: version lives only in `setup.py`; bump it in a dedicated commit
   (`Bump to X.Y.Z`, pre-releases as `X.Y.ZaN`). Work goes through PRs to `master`.
