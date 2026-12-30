@@ -1,19 +1,16 @@
-# -*- coding: utf-8 -*-
-
-from builtins import object
 from urllib.parse import quote
+
 from django import forms
 from django.conf import settings
 from django.contrib.admin import widgets as admin_widgets
 from django.utils.safestring import mark_safe
 
-if "django_thumbor" in settings.INSTALLED_APPS:
+if 'django_thumbor' in settings.INSTALLED_APPS:
     from django_thumbor import generate_url
 else:
     from django.template import Context, Template
 
 from ..templatetags.stachoutils_extras import truncate
-
 
 STATICS = {
     'js': [
@@ -29,6 +26,7 @@ class TexteEditeur(forms.Textarea):
 
     def _media(self):
         return forms.Media(**STATICS)
+
     media = property(_media)
 
 
@@ -40,31 +38,29 @@ class TextareaCounter(AdminTexteEditeur):
     def __init__(self, max_signs=None, direction='up', attrs=None):
         self.max_signs = max_signs
         self.direction = direction
-        super(TextareaCounter, self).__init__(attrs)
+        super().__init__(attrs)
 
     def render(self, name, value, attrs=None, renderer=None):
-        textarea = super(TextareaCounter, self).render(name, value, attrs)
+        textarea = super().render(name, value, attrs)
         jscounter = ''
         if self.max_signs:
-            label = "signe(s)"
+            label = 'signe(s)'
             if self.direction == 'down':
                 label += ' restant(s)'
             jscounter = (
                 '<script type="text/javascript">'
-                    '$(document).ready(function () { '
-                        '$("#%(id)s").charCounter(%(max_signs)d, {'
-                              'container: "<div></div>",'
-                              'direction: "%(direction)s",'
-                              'format: "%%1 %(label)s",'
-                              'limit: false,'
-                              'limit_class: "error"'
-                        '});'
-                    '});'
-                '</script>' % {
-                    'id': attrs['id'],
-                    'direction': self.direction,
-                    'label': label,
-                    'max_signs': self.max_signs})
+                '$(document).ready(function () { '
+                '$("#%(id)s").charCounter(%(max_signs)d, {'
+                'container: "<div></div>",'
+                'direction: "%(direction)s",'
+                'format: "%%1 %(label)s",'
+                'limit: false,'
+                'limit_class: "error"'
+                '});'
+                '});'
+                '</script>'
+                % {'id': attrs['id'], 'direction': self.direction, 'label': label, 'max_signs': self.max_signs}
+            )
         return mark_safe(textarea + jscounter)
 
 
@@ -76,53 +72,50 @@ class TextInputCounter(forms.TextInput):
     def __init__(self, max_signs=None, direction='up', attrs=None):
         self.max_signs = max_signs
         self.direction = direction
-        super(TextInputCounter, self).__init__(attrs)
+        super().__init__(attrs)
 
     def render(self, name, value, attrs=None, renderer=None):
-        textinput = super(TextInputCounter, self).render(name, value, attrs)
+        textinput = super().render(name, value, attrs)
         jscounter = ''
         if self.max_signs:
-            label = "signe(s)"
+            label = 'signe(s)'
             if self.direction == 'down':
                 label += ' restant(s)'
             jscounter = (
                 '<script type="text/javascript">'
-                    '$(document).ready(function () { '
-                        '$("#%(id)s").charCounter(%(max_signs)d, {'
-                              'container: "<span></span>",'
-                              'direction: "%(direction)s",'
-                              'format: "%%1 %(label)s",'
-                              'limit: false,'
-                              'limit_class: "error"'
-                        '});'
-                    '});'
-                '</script>' % {
-                    'id': attrs['id'],
-                    'direction': self.direction,
-                    'label': label,
-                    'max_signs': self.max_signs})
+                '$(document).ready(function () { '
+                '$("#%(id)s").charCounter(%(max_signs)d, {'
+                'container: "<span></span>",'
+                'direction: "%(direction)s",'
+                'format: "%%1 %(label)s",'
+                'limit: false,'
+                'limit_class: "error"'
+                '});'
+                '});'
+                '</script>'
+                % {'id': attrs['id'], 'direction': self.direction, 'label': label, 'max_signs': self.max_signs}
+            )
         return mark_safe(textinput + jscounter)
 
     def _media(self):
         return forms.Media(**STATICS)
+
     media = property(_media)
 
 
 class ImageDroppableHiddenInput(forms.HiddenInput):
     def __init__(self, *args, **kwargs):
-        super(ImageDroppableHiddenInput, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         self.related_model, self.related_fieldname = None, None
         self.image_container_html = ''
         self.message = ''
 
-    class Media(object):
-        css = {
-            'all': ('django_stachoutils/css/forms.css',)
-        }
+    class Media:
+        css = {'all': ('django_stachoutils/css/forms.css',)}
         js = ('django_stachoutils/js/forms.js',)
 
     def render(self, name, value, attrs=None, renderer=None):
-        hidden_input = super(ImageDroppableHiddenInput, self).render(name, value, attrs=None)
+        hidden_input = super().render(name, value, attrs=None)
         image_tag = '<img />'
         display_name = '-'
         if value:
@@ -143,26 +136,26 @@ class ImageDroppableHiddenInput(forms.HiddenInput):
 
     def _get_thumbnail(self, rel_obj):
         image_field = getattr(rel_obj, self.related_fieldname)
-        if "django_thumbor" in settings.INSTALLED_APPS:
+        if 'django_thumbor' in settings.INSTALLED_APPS:
             return get_thumbor_thumbnail_tag(image_field)
         else:
-            t = Template('{% load thumbnail %}{% thumbnail img_field "120" as im %}<img src="{{ im.url }}"'
-                         'width="{{ im.width }}" height="{{ im.height }}">{% endthumbnail %}')
-            d = {"img_field": image_field}
+            t = Template(
+                '{% load thumbnail %}{% thumbnail img_field "120" as im %}<img src="{{ im.url }}"'
+                'width="{{ im.width }}" height="{{ im.height }}">{% endthumbnail %}'
+            )
+            d = {'img_field': image_field}
             return mark_safe(t.render(Context(d)))
 
 
 def get_thumbor_thumbnail_tag(image, width=120):
-    return mark_safe('<img src="%s" width="%d">' % (
-        get_thumbor_thumbnail_url(image, width=width),
-        width))
+    return mark_safe('<img src="%s" width="%d">' % (get_thumbor_thumbnail_url(image, width=width), width))
 
 
 def get_thumbor_thumbnail_url(image, **kwargs):
     storage = image.storage
     thumbor_server = settings.THUMBOR_SERVER_EXTERNAL
     url = quote(image.url)
-    if hasattr(storage, "key"):
+    if hasattr(storage, 'key'):
         try:
             url = storage.key(image.name)
         except NotImplementedError:

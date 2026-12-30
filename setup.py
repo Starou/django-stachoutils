@@ -1,4 +1,5 @@
 import os
+
 from setuptools import setup
 
 with open(os.path.join(os.path.dirname(__file__), 'README.rst'), encoding='utf-8') as f:
@@ -9,8 +10,8 @@ os.chdir(os.path.normpath(os.path.join(os.path.abspath(__file__), os.pardir)))
 
 
 setup(
-    name="django-stachoutils",
-    version="4.7.0",
+    name='django-stachoutils',
+    version='4.8.0a1',
     license='BSD Licence',
     author='Stanislas Guerra',
     author_email='stan@slashdev.me',
@@ -21,7 +22,6 @@ setup(
         'Issue Tracker': 'https://github.com/Starou/django-stachoutils/issues',
     },
     long_description=README,
-    install_requires=['future'],
     packages=[
         'django_stachoutils',
         'django_stachoutils.management',
@@ -56,5 +56,5 @@ setup(
         'Programming Language :: Python :: 3.9',
         'Topic :: Internet :: WWW/HTTP',
         'Topic :: Internet :: WWW/HTTP :: Dynamic Content',
-    ]
+    ],
 )

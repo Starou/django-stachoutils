@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 import os
 import shutil
 import sys
@@ -17,7 +15,7 @@ from .models import House, Person
 class ThumborFieldsTest(TestCase):
     @classmethod
     def setUpTestData(cls):
-        cls.h1 = House.objects.create(address="12, rue de la Paix", city="Paris")
+        cls.h1 = House.objects.create(address='12, rue de la Paix', city='Paris')
 
     def setUp(self):
         self.tmp_media_root = tempfile.mkdtemp()
@@ -37,8 +35,7 @@ class ThumborFieldsTest(TestCase):
         from django_stachoutils.forms import ImageModelChoiceField
 
         class PersonForm(forms.ModelForm):
-            house = ImageModelChoiceField(related_fieldname="photo",
-                                          queryset=House.objects.all())
+            house = ImageModelChoiceField(related_fieldname='photo', queryset=House.objects.all())
 
             class Meta:
                 model = Person
@@ -46,12 +43,9 @@ class ThumborFieldsTest(TestCase):
 
         old_media_root = settings.MEDIA_ROOT
         with self.settings(MEDIA_ROOT=self.tmp_media_root):
-            with open(os.path.join(old_media_root, "home_1.jpg"), mode="rb") as f:
-                self.h1.photo.save("some pic", ImageFile(f))
-            form = PersonForm({'name': 'Stan',
-                               'lastname': 'Guerra',
-                               'gender': 'male',
-                               'house': self.h1.pk})
+            with open(os.path.join(old_media_root, 'home_1.jpg'), mode='rb') as f:
+                self.h1.photo.save('some pic', ImageFile(f))
+            form = PersonForm({'name': 'Stan', 'lastname': 'Guerra', 'gender': 'male', 'house': self.h1.pk})
             self.assertHTMLEqual(
                 form.as_table(),
                 """
@@ -90,7 +84,7 @@ class ThumborFieldsTest(TestCase):
                     </div>
                   </td>
                 </tr>
-                """.format()
+                """.format(),
             )
             self.assertTrue(form.is_valid())
             form.save()

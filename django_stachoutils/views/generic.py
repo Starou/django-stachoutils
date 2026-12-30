@@ -1,18 +1,16 @@
-# -*- coding: utf-8 -*-
-
-from builtins import object
-from builtins import str as text
 from urllib.parse import unquote
+
 from django.contrib import admin, messages
 from django.contrib.admin.helpers import ACTION_CHECKBOX_NAME
 from django.contrib.admin.utils import label_for_field
 from django.db.models import Q
-from django.db.models.query import QuerySet
 from django.db.models.fields import BooleanField
+from django.db.models.query import QuerySet
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.utils.http import urlencode
 from django.utils.translation import gettext as _
+
 from django_stachoutils.options import paginate
 from django_stachoutils.views.actions import regroup_actions
 
@@ -23,25 +21,43 @@ FILTER_IGNORE_DEFAULT = ['page', 'paginates_by', 'q', ORDER_BY_ATTR, ORDER_TYPE_
 
 
 def generic_change_response(request, url_continue, url_add_another, url_default):
-    if "_continue" in request.POST:
+    if '_continue' in request.POST:
         return HttpResponseRedirect(url_continue)
-    elif "_addanother" in request.POST:
+    elif '_addanother' in request.POST:
         return HttpResponseRedirect(url_add_another)
     else:
         return HttpResponseRedirect(url_default)
 
 
-def generic_list(request, queryset, columns, template, model, ClassAdmin=None,
-                 actions=[], filters=(), links=(), search=(), default_order=None,
-                 paginate_by_default=100, paginates_by=[], qset_modifier=None,
-                 qset_modifier_args=[], extra_params={}):
+def generic_list(
+    request,
+    queryset,
+    columns,
+    template,
+    model,
+    ClassAdmin=None,
+    actions=None,
+    filters=(),
+    links=(),
+    search=(),
+    default_order=None,
+    paginate_by_default=100,
+    paginates_by=None,
+    qset_modifier=None,
+    qset_modifier_args=None,
+    extra_params=None,
+):
     """
-     actions_par_groupe = [
-        ('groupeA', [('action_1', 'libellé de l'action 1'),
-                     ('action_3', 'libellé de l'action 3')]),
-        ('groupeB', [('action_2', 'libellé de l'action 2')]),
-     ]
+    actions_par_groupe = [
+       ('groupeA', [('action_1', 'libellé de l'action 1'),
+                    ('action_3', 'libellé de l'action 3')]),
+       ('groupeB', [('action_2', 'libellé de l'action 2')]),
+    ]
     """
+    actions = actions if actions is not None else []
+    paginates_by = paginates_by if paginates_by is not None else []
+    qset_modifier_args = qset_modifier_args if qset_modifier_args is not None else []
+    extra_params = extra_params if extra_params is not None else {}
     list_id = model._meta.verbose_name
     set_columns_labels(model, columns)
 
@@ -55,9 +71,12 @@ def generic_list(request, queryset, columns, template, model, ClassAdmin=None,
         admin_actions = adm.get_actions(request)
         for group, actions_in_group in actions:
             actions_dispos = [
-                (callable(action) and action.__name__ or action,
-                 action in admin_actions and admin_actions[action][2] or action.short_description)
-                for action in actions_in_group if action in admin_actions or callable(action)
+                (
+                    callable(action) and action.__name__ or action,
+                    action in admin_actions and admin_actions[action][2] or action.short_description,
+                )
+                for action in actions_in_group
+                if action in admin_actions or callable(action)
             ]
             if actions_dispos:
                 actions_par_groupe.append((group, actions_dispos))
@@ -66,20 +85,20 @@ def generic_list(request, queryset, columns, template, model, ClassAdmin=None,
     if request.method == 'POST':
         action = request.POST.get('action')
         selected = request.POST.getlist('_selected_action')
-        url_from = request.path + "?%s" % request.GET.urlencode()
+        url_from = request.path + '?%s' % request.GET.urlencode()
         if not action:
-            messages.add_message(request, messages.WARNING,
-                                 "Veuillez sélectionner une action",
-                                 extra_tags="alert-warning")
+            messages.add_message(
+                request, messages.WARNING, 'Veuillez sélectionner une action', extra_tags='alert-warning'
+            )
         if not selected:
-            messages.add_message(request, messages.WARNING,
-                                 "Veuillez sélectionner un ou plusieurs élements",
-                                 extra_tags="alert-warning")
+            messages.add_message(
+                request, messages.WARNING, 'Veuillez sélectionner un ou plusieurs élements', extra_tags='alert-warning'
+            )
         if not action or not selected:
             return HttpResponseRedirect(url_from)
 
         # l'action est un callable.
-        for group, actions_in_group in actions:
+        for _group, actions_in_group in actions:
             for act in actions_in_group:
                 if callable(act) and act.__name__ == action:
                     # On filtre les objets selectionnés si le queryset est un vrai queryset.
@@ -102,7 +121,7 @@ def generic_list(request, queryset, columns, template, model, ClassAdmin=None,
             'actions': actions_par_groupe,
             'links': links,
             'path': request.path,
-            'full_path': u'%s?%s' % (request.path, request.GET.urlencode()),
+            'full_path': '%s?%s' % (request.path, request.GET.urlencode()),
             'list_id': list_id,
         }
         c.update(extra_params)
@@ -127,8 +146,7 @@ def generic_list(request, queryset, columns, template, model, ClassAdmin=None,
 
     # Apply filters.
     current_filters = get_current_filters(request, filters, model)
-    queryset = filter_queryset(queryset, filters, current_filters, qset_modifier,
-                               qset_modifier_args)
+    queryset = filter_queryset(queryset, filters, current_filters, qset_modifier, qset_modifier_args)
     count_across = queryset.count()
     page = paginate(request, queryset, paginate_by_default)
 
@@ -147,7 +165,7 @@ def generic_list(request, queryset, columns, template, model, ClassAdmin=None,
         'search': [s[0] for s in search],
         'get_params': dict(request.GET.items()),
         'path': request.path,
-        'full_path': u'%s?%s' % (request.path, request.GET.urlencode()),
+        'full_path': '%s?%s' % (request.path, request.GET.urlencode()),
         'list_id': list_id,
         'count_across': count_across,
     }
@@ -179,10 +197,7 @@ def get_ordering_params(request, model, columns, default_order):
             # we are looking for a method here.
             except AttributeError:
                 attr = None
-            if hasattr(attr, 'ordering'):
-                order_fields = attr.ordering
-            else:
-                order_fields = [attr_name]
+            order_fields = attr.ordering if hasattr(attr, 'ordering') else [attr_name]
 
         order_type = ''
         if request.GET[ORDER_TYPE_ATTR] == 'desc':
@@ -201,10 +216,7 @@ def has_column_perm(user, column):
     if not perms:
         return True
     for perm in perms:
-        if perm[0] == '!':
-            user_has_perm = not user.has_perm(perm[1:])
-        else:
-            user_has_perm = user.has_perm(perm)
+        user_has_perm = not user.has_perm(perm[1:]) if perm[0] == '!' else user.has_perm(perm)
         if not user_has_perm:
             return False
     return True
@@ -212,7 +224,7 @@ def has_column_perm(user, column):
 
 def filter_queryset(queryset, filters, current_filters, modifier, modifier_args):
     filter_attrs = {}
-    filters_as_dict = dict([(f[0], f[1] if len(f) == 2 else {}) for f in filters])
+    filters_as_dict = {f[0]: f[1] if len(f) == 2 else {} for f in filters}
     for key, value in current_filters.items():
         root_key = key.replace('__exact', '')
         filter_params = filters_as_dict.get(root_key)
@@ -287,12 +299,12 @@ def get_filter(model, current_filters, filter_params):
 
     if choices is not None:
         FilterKlass = FilterSimple
-        if type(choices) == QuerySet:
+        if type(choices) is QuerySet:
             FilterKlass = Filter
     else:
         if not field:
             field, attrib = discover_field(model, filter_key)
-        if type(field) == BooleanField:
+        if type(field) is BooleanField:
             FilterKlass = FilterSimple
             choices = [
                 ('1', 'Oui'),
@@ -302,29 +314,28 @@ def get_filter(model, current_filters, filter_params):
             FilterKlass = Filter
             choices = field.remote_field.model.objects.all()
 
-    def get_displayed_choices(FilterKlass, choices, current_filters, filter_test,
-                              filter_key, model, attrib):
+    def get_displayed_choices(FilterKlass, choices, current_filters, filter_test, filter_key, model, attrib):
+        def as_choice(f):
+            return f.url, f.label, f.is_selected
+
         displayed_choices = [
-            (lambda f=FilterKlass(o, attrib, filter_key, filter_test, current_filters): (
-                f.url, f.label, f.is_selected))()
-            for o in choices
+            as_choice(FilterKlass(o, attrib, filter_key, filter_test, current_filters)) for o in choices
         ]
-        displayed_choices.insert(0, (lambda f=FilterAll(attrib, filter_key, filter_test, current_filters): (
-            f.url, f.label, f.is_selected))())
+        displayed_choices.insert(0, as_choice(FilterAll(attrib, filter_key, filter_test, current_filters)))
         if empty_choice:
-            displayed_choices.append((lambda f=FilterNone(model, attrib, filter_key, filter_test, current_filters): (
-                f.url, f.label, f.is_selected))())
+            displayed_choices.append(as_choice(FilterNone(model, attrib, filter_key, filter_test, current_filters)))
 
         return displayed_choices
 
-    displayed_choices = get_displayed_choices(FilterKlass, choices, current_filters,
-                                              filter_test, filter_key, model, attrib)
+    displayed_choices = get_displayed_choices(
+        FilterKlass, choices, current_filters, filter_test, filter_key, model, attrib
+    )
 
     return title, displayed_choices
 
 
 def get_current_filters(request, filters, model, ignore=FILTER_IGNORE_DEFAULT):
-    """ Return {'key': 'value', ...} """
+    """Return {'key': 'value', ...}"""
 
     filters_keys = [f[0] for f in filters]
 
@@ -377,13 +388,13 @@ def is_a_filter(model, filtr):
         return True
 
 
-class Filter(object):
-    """An object to represente the filters in the index pages. Works on FK. """
+class Filter:
+    """An object to represente the filters in the index pages. Works on FK."""
 
     def __init__(self, instance, attr, filter_string, test, current_filters):
         if instance:
             self.instance = instance
-            self.label = text(instance)
+            self.label = str(instance)
             self.value = str(instance.pk)
         self.current_filters = current_filters
         self.key = '%s__%s' % (filter_string, test)
@@ -392,7 +403,7 @@ class Filter(object):
         self._is_selected = None
 
     def _get_url(self):
-        """L'url d'un filtre doit conserver les filtres en cours pour être additifs. """
+        """L'url d'un filtre doit conserver les filtres en cours pour être additifs."""
         if self._url is None:
             filters = self.get_base_filters()
             out = filters.copy()
@@ -401,6 +412,7 @@ class Filter(object):
                     del out[k]  # del empty filters
             self._url = urlencode(sorted((k, v) for k, v in out.items()))  # sorted to pass the tests...
         return self._url
+
     url = property(_get_url)
 
     def get_base_filters(self):
@@ -413,58 +425,64 @@ class Filter(object):
         return filters
 
     def _get_is_selected(self):
-        """L'url d'un filtre doit conserver les filtres en cours pour être additifs. """
+        """L'url d'un filtre doit conserver les filtres en cours pour être additifs."""
         if self._is_selected is None:
             selected = self.current_filters.get(self.key, None)
-            self._is_selected = (self.value == selected)
+            self._is_selected = self.value == selected
         return self._is_selected
+
     is_selected = property(_get_is_selected)
 
 
 class FilterSimple(Filter):
     def __init__(self, choice, attr, filter_string, test, current_filters):
-        super(FilterSimple, self).__init__(None, attr, filter_string, test, current_filters)
+        super().__init__(None, attr, filter_string, test, current_filters)
         self.label = choice[1]
         self.value = str(choice[0])
 
 
 class FilterAll(Filter):
-    """Désactive le filtre en selectionnant tous les objects. """
+    """Désactive le filtre en selectionnant tous les objects."""
 
     def __init__(self, attr, filter_string, test, current_filters):
-        super(FilterAll, self).__init__(None, attr, filter_string, test, current_filters)
-        self.label = _("All")
+        super().__init__(None, attr, filter_string, test, current_filters)
+        self.label = _('All')
         self.value = None
 
     def _get_is_selected(self):
-        if self._is_selected is None:
-            if self.key not in self.current_filters and self.isnull not in self.current_filters:
-                self._is_selected = True
+        if (
+            self._is_selected is None
+            and self.key not in self.current_filters
+            and self.isnull not in self.current_filters
+        ):
+            self._is_selected = True
         return self._is_selected
+
     is_selected = property(_get_is_selected)
 
     def get_base_filters(self):
-        """L'url est construite à partir de l'url en cours, en supp l'eventuel filtre sur le groupe. """
-        filters = super(FilterAll, self).get_base_filters()
+        """L'url est construite à partir de l'url en cours, en supp l'eventuel filtre sur le groupe."""
+        filters = super().get_base_filters()
         filters.pop(self.key, None)
         return filters
 
 
 class FilterNone(Filter):
     def __init__(self, model, attr, filter_string, test, current_filters):
-        super(FilterNone, self).__init__(None, attr, filter_string, 'isnull', current_filters)
+        super().__init__(None, attr, filter_string, 'isnull', current_filters)
         self.sibling_key = '%s__%s' % (filter_string, test)  # key for actual filtering
-        self.label = u'Aucun'
+        self.label = 'Aucun'
         self.value = True
 
     def _get_is_selected(self):
         if self.isnull in self.current_filters:
             self._is_selected = True
         return self._is_selected
+
     is_selected = property(_get_is_selected)
 
     def get_base_filters(self):
-        filters = super(FilterNone, self).get_base_filters()
+        filters = super().get_base_filters()
         filters.update({self.key: self.value})
         if self.sibling_key in filters:
             del filters[self.sibling_key]

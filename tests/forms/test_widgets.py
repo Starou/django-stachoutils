@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from django import forms
 from django.test import TestCase
 
@@ -11,9 +9,7 @@ class WidgetsTest(TestCase):
         from django_stachoutils.forms.widgets import AdminTexteEditeur
 
         class CarForm(forms.ModelForm):
-            description = forms.CharField(widget=AdminTexteEditeur,
-                                          label="Describe the car",
-                                          required=False)
+            description = forms.CharField(widget=AdminTexteEditeur, label='Describe the car', required=False)
 
             class Meta:
                 model = Car
@@ -46,7 +42,7 @@ class WidgetsTest(TestCase):
                 </div>
               </td>
             </tr>
-            """
+            """,
         )
         self.assertHTMLEqual(
             str(form.media),
@@ -54,16 +50,16 @@ class WidgetsTest(TestCase):
             <script src="/static/django_stachoutils/js/jquery.charcounter.js"></script>
             <script src="/static/django_stachoutils/js/jquery.fieldselection.js"></script>
             <script src="/static/django_stachoutils/js/editeur.js"></script>
-            """
+            """,
         )
 
     def test_render_textarea_counter_widget(self):
         from django_stachoutils.forms.widgets import TextareaCounter
 
         class CarForm(forms.ModelForm):
-            description = forms.CharField(widget=TextareaCounter(max_signs=200),
-                                          label="Describe the car",
-                                          required=False)
+            description = forms.CharField(
+                widget=TextareaCounter(max_signs=200), label='Describe the car', required=False
+            )
 
             class Meta:
                 model = Car
@@ -97,7 +93,7 @@ class WidgetsTest(TestCase):
                 <script type="text/javascript">$(document).ready(function () { $("#id_description").charCounter(200, {container: "<div></div>",direction: "up",format: "%1 signe(s)",limit: false,limit_class: "error"});});</script>
               </td>
             </tr>
-            """
+            """,
         )
         self.assertHTMLEqual(
             str(form.media),
@@ -105,16 +101,16 @@ class WidgetsTest(TestCase):
             <script src="/static/django_stachoutils/js/jquery.charcounter.js"></script>
             <script src="/static/django_stachoutils/js/jquery.fieldselection.js"></script>
             <script src="/static/django_stachoutils/js/editeur.js"></script>
-            """
+            """,
         )
 
     def test_render_textarea_counter_widget_reversed_counter(self):
         from django_stachoutils.forms.widgets import TextareaCounter
 
         class CarForm(forms.ModelForm):
-            description = forms.CharField(widget=TextareaCounter(max_signs=200, direction='down'),
-                                          label="Describe the car",
-                                          required=False)
+            description = forms.CharField(
+                widget=TextareaCounter(max_signs=200, direction='down'), label='Describe the car', required=False
+            )
 
             class Meta:
                 model = Car
@@ -148,16 +144,14 @@ class WidgetsTest(TestCase):
                 <script type="text/javascript">$(document).ready(function () { $("#id_description").charCounter(200, {container: "<div></div>",direction: "down",format: "%1 signe(s) restant(s)",limit: false,limit_class: "error"});});</script>
               </td>
             </tr>
-            """
+            """,
         )
 
     def test_render_textinput_counter_widget(self):
         from django_stachoutils.forms.widgets import TextInputCounter
 
         class CarForm(forms.ModelForm):
-            name = forms.CharField(widget=TextInputCounter(max_signs=100),
-                                          label="Name of the car",
-                                          required=True)
+            name = forms.CharField(widget=TextInputCounter(max_signs=100), label='Name of the car', required=True)
 
             class Meta:
                 model = Car
@@ -178,7 +172,7 @@ class WidgetsTest(TestCase):
               <th><label for="id_brand">Brand:</label></th>
               <td><input type="text" name="brand" required id="id_brand" maxlength="100" /></td>
             </tr>
-            """
+            """,
         )
         self.assertHTMLEqual(
             str(form.media),
@@ -186,16 +180,16 @@ class WidgetsTest(TestCase):
             <script src="/static/django_stachoutils/js/jquery.charcounter.js"></script>
             <script src="/static/django_stachoutils/js/jquery.fieldselection.js"></script>
             <script src="/static/django_stachoutils/js/editeur.js"></script>
-            """
+            """,
         )
 
     def test_render_textinput_counter_widget_reversed_counter(self):
         from django_stachoutils.forms.widgets import TextInputCounter
 
         class CarForm(forms.ModelForm):
-            name = forms.CharField(widget=TextInputCounter(max_signs=100, direction='down'),
-                                          label="Name of the car",
-                                          required=True)
+            name = forms.CharField(
+                widget=TextInputCounter(max_signs=100, direction='down'), label='Name of the car', required=True
+            )
 
             class Meta:
                 model = Car
@@ -216,5 +210,5 @@ class WidgetsTest(TestCase):
               <th><label for="id_brand">Brand:</label></th>
               <td><input type="text" name="brand" required id="id_brand" maxlength="100" /></td>
             </tr>
-            """
+            """,
         )

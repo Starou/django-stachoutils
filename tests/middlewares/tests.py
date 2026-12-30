@@ -1,7 +1,6 @@
-# -*- coding: utf-8 -*-
-
 from django.contrib.auth.models import AnonymousUser, User
 from django.test import RequestFactory, TestCase
+
 from django_stachoutils.middlewares import ExceptionUserInfoMiddleware
 
 
@@ -38,7 +37,9 @@ class ExceptionUserInfoMiddlewareTest(TestCase):
     def test_middleware_call(self):
         def a_view(request):
             from django.http import HttpResponse
-            return HttpResponse("Hello")
+
+            return HttpResponse('Hello')
+
         request = self.rf.get('/ok/')
         middleware = ExceptionUserInfoMiddleware(a_view)
         response = middleware(request)

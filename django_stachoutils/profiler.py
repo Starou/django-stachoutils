@@ -1,12 +1,13 @@
 import os
-import time
 import tempfile
+import time
+
 import hotshot
 from django.conf import settings
 
 try:
     PROFILE_LOG_BASE = settings.PROFILE_LOG_BASE
-except:
+except Exception:
     PROFILE_LOG_BASE = tempfile.gettempdir()
 
 
@@ -32,7 +33,7 @@ def profile(log_file):
             # Add a timestamp to the profile output when the callable
             # is actually called.
             (base, ext) = os.path.splitext(log_file)
-            base = base + "-" + time.strftime("%Y%m%dT%H%M%S", time.gmtime())
+            base = base + '-' + time.strftime('%Y%m%dT%H%M%S', time.gmtime())
             final_log_file = base + ext
 
             prof = hotshot.Profile(final_log_file)
@@ -43,4 +44,5 @@ def profile(log_file):
             return ret
 
         return _inner
+
     return _outer

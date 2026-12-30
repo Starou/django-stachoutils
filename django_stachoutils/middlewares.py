@@ -1,9 +1,5 @@
-from builtins import str
-from builtins import object
-
-
 # https://gist.github.com/sidmitra/646372
-class ExceptionUserInfoMiddleware(object):
+class ExceptionUserInfoMiddleware:
     def __init__(self, get_response=None):
         self.get_response = get_response
 
@@ -15,5 +11,5 @@ class ExceptionUserInfoMiddleware(object):
             if request.user.is_authenticated:
                 request.META['USERNAME'] = str(request.user.username)
                 request.META['USER_EMAIL'] = str(request.user.email)
-        except:
+        except Exception:
             pass

@@ -1,8 +1,7 @@
-# -*- coding: utf-8 -*-
-
 import datetime
-from django.test import TestCase
 from unittest import skipIf
+
+from django.test import TestCase
 
 from .models import Car
 from .utils import set_templates
@@ -31,8 +30,7 @@ class FilterTest(TestCase):
         result = self.engine.render_to_string('template1', {'obj': car, 'current_index': 11})
         self.assertHTMLEqual(result, '11')
 
-        car = Car.objects.create(brand='Saab', name='9-5 2.3T', price=23500,
-                                 purchased_on=datetime.date(2018, 4, 1))
+        car = Car.objects.create(brand='Saab', name='9-5 2.3T', price=23500, purchased_on=datetime.date(2018, 4, 1))
         result = self.engine.render_to_string('template1', {'obj': car, 'current_index': 11})
         self.assertHTMLEqual(result, '9-5 2.3T')
 
@@ -68,7 +66,8 @@ class FilterTest(TestCase):
     @set_templates({'template1': '{{ val|progressbar }}'})
     def test_progressbar(self):
         result = self.engine.render_to_string('template1', {'val': 10})
-        self.assertHTMLEqual(result,
+        self.assertHTMLEqual(
+            result,
             """
             <div class="meter-wrap">
                 <div class="meter-value" style="background-color: #009ACD; width: 10%;">
@@ -77,13 +76,14 @@ class FilterTest(TestCase):
                     </div>
                 </div>
             </div>
-            """
+            """,
         )
 
     @set_templates({'template1': '{{ val|progressbar }}'})
     def test_progressbar_completed(self):
         result = self.engine.render_to_string('template1', {'val': 100})
-        self.assertHTMLEqual(result,
+        self.assertHTMLEqual(
+            result,
             """
             <div class="meter-wrap">
                 <div class="meter-value" style="background-color: #BCEE68; width: 100%;">
@@ -92,13 +92,14 @@ class FilterTest(TestCase):
                     </div>
                 </div>
             </div>
-            """
+            """,
         )
 
     @set_templates({'template1': '{{ val|progressbar }}'})
     def test_progressbar_with_tuple(self):
         result = self.engine.render_to_string('template1', {'val': (2.0, 5.0)})
-        self.assertHTMLEqual(result,
+        self.assertHTMLEqual(
+            result,
             """
             <div class="meter-wrap">
                 <div class="meter-value" style="background-color: #009ACD; width: 40.0%;">
@@ -107,13 +108,14 @@ class FilterTest(TestCase):
                     </div>
                 </div>
             </div>
-            """
+            """,
         )
 
     @set_templates({'template1': '{{ val|progressbar }}'})
     def test_progressbar_with_tuple_and_null_values(self):
         result = self.engine.render_to_string('template1', {'val': (0, 0)})
-        self.assertHTMLEqual(result,
+        self.assertHTMLEqual(
+            result,
             """
             <div class="meter-wrap">
                 <div class="meter-value" style="background-color: #009ACD; width: 0%;">
@@ -122,14 +124,15 @@ class FilterTest(TestCase):
                     </div>
                 </div>
             </div>
-            """
+            """,
         )
 
-    @skipIf(True, "Need a fix")
+    @skipIf(True, 'Need a fix')
     @set_templates({'template1': '{{ val|progressbar }}'})
     def test_progressbar_with_int(self):
         result = self.engine.render_to_string('template1', {'val': (2, 5)})
-        self.assertHTMLEqual(result,
+        self.assertHTMLEqual(
+            result,
             """
             <div class="meter-wrap">
                 <div class="meter-value" style="background-color: #009ACD; width: 40%;">
@@ -138,7 +141,7 @@ class FilterTest(TestCase):
                     </div>
                 </div>
             </div>
-            """
+            """,
         )
 
     @set_templates({'template1': '{{ val|trend_class }}'})

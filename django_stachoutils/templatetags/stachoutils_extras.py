@@ -1,16 +1,11 @@
-# -*- coding: utf-8 -*-
-
-from past.builtins import basestring
-
 from django.conf import settings
-from django.template import Library, Context, Template
-from django.utils.safestring import mark_safe
+from django.template import Context, Library, Template
 from django.utils.http import urlencode
+from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _
 
 from django_stachoutils import urldecode
 from django_stachoutils.views.generic import ORDER_BY_ATTR, ORDER_TYPE_ATTR
-
 
 DOT = '.'
 # TODO: mettre ca dans les settings.
@@ -19,61 +14,78 @@ PAGINATE_BY_VAR = 'paginate_by'
 register = Library()
 
 
-def paginator_number(page, i, get_params={}):
+def paginator_number(page, i, get_params=None):
+    get_params = get_params if get_params is not None else {}
     if i == DOT:
-        return u'... '
+        return '... '
     elif i == page.number - 1:
-        return mark_safe(u'<span class="this-page">%d</span> ' % (i + 1))
+        return mark_safe('<span class="this-page">%d</span> ' % (i + 1))
     else:
         params = get_params.copy()
         params.update({PAGE_VAR: i + 1})
-        return mark_safe(u'<a href="?%s"%s>%d</a> ' % (urlencode(params), (i == page.paginator.num_pages - 1 and ' class="end"' or ''), i + 1))
+        return mark_safe(
+            '<a href="?%s"%s>%d</a> '
+            % (urlencode(params), (i == page.paginator.num_pages - 1 and ' class="end"' or ''), i + 1)
+        )
+
+
 paginator_number = register.simple_tag(paginator_number)
 
 
-def paginator_bootstrap_number(page, i, get_params={}):
+def paginator_bootstrap_number(page, i, get_params=None):
+    get_params = get_params if get_params is not None else {}
     css = 'page-item'
     if i == DOT:
-        return mark_safe(u'<li class="%s">...</li>' % css)
+        return mark_safe('<li class="%s">...</li>' % css)
     if i == page.number - 1:
         css += ' active'
     params = get_params.copy()
     params.update({PAGE_VAR: i + 1})
-    return mark_safe(u'<li class="%s"><a class="page-link py-1" href="?%s">%d</a></li>' % (
-                     css, urlencode(params), i + 1))
+    return mark_safe(
+        '<li class="%s"><a class="page-link py-1" href="?%s">%d</a></li>' % (css, urlencode(params), i + 1)
+    )
+
+
 paginator_bootstrap_number = register.simple_tag(paginator_bootstrap_number)
 
 
-def paginate_by_number(page, i, current_pagination, get_params={}):
+def paginate_by_number(page, i, current_pagination, get_params=None):
+    get_params = get_params if get_params is not None else {}
     if i == DOT:
-        return u'... '
+        return '... '
     elif i == current_pagination:
-        return mark_safe(u'<span class="this-page">%s</span> ' % str(i))
+        return mark_safe('<span class="this-page">%s</span> ' % str(i))
     else:
         params = get_params.copy()
         params.update({PAGINATE_BY_VAR: i})
         params = sorted([(k, v) for k, v in params.items()])
-        return mark_safe(u'<a href="?%s"%s>%s</a> ' % (urlencode(params), '', str(i)))
+        return mark_safe('<a href="?%s"%s>%s</a> ' % (urlencode(params), '', str(i)))
+
+
 paginate_by_number = register.simple_tag(paginate_by_number)
 
 
-def paginate_by_number_bootstrap(page, i, current_pagination, get_params={}):
+def paginate_by_number_bootstrap(page, i, current_pagination, get_params=None):
+    get_params = get_params if get_params is not None else {}
     css = 'page-item'
     if i == current_pagination:
         css += ' active'
     params = get_params.copy()
     params.update({PAGINATE_BY_VAR: i})
     params = sorted([(k, v) for k, v in params.items()])
-    return mark_safe(u'<li class="%s"><a class="page-link py-1" href="?%s">%s</a></li>' % (
-                     css, urlencode(params), i))
+    return mark_safe('<li class="%s"><a class="page-link py-1" href="?%s">%s</a></li>' % (css, urlencode(params), i))
+
+
 paginate_by_number_bootstrap = register.simple_tag(paginate_by_number_bootstrap)
 
 
 # Librement inspiré de : http://code.djangoproject.com/browser/django/trunk/django/contrib/admin/templatetags/admin_list.py
-def _pagination(page, current_pagination, paginates_by=[], get_params={}):
+def _pagination(page, current_pagination, paginates_by=None, get_params=None):
+    paginates_by = paginates_by if paginates_by is not None else []
+    get_params = get_params if get_params is not None else {}
     paginates_by = paginates_by and (paginates_by + ['All']) or []
     paginator = page.paginator
-    pagination_required = (paginator.num_pages - 1)
+    pagination_required = paginator.num_pages - 1
     if not pagination_required:
         page_range = []
     else:
@@ -85,11 +97,11 @@ def _pagination(page, current_pagination, paginates_by=[], get_params={}):
         else:
             page_range = []
             if page.number > (ON_EACH_SIDE + ON_ENDS):
-                page_range.extend(range(0, ON_EACH_SIDE - 1))
+                page_range.extend(range(ON_EACH_SIDE - 1))
                 page_range.append(DOT)
                 page_range.extend(range(page.number - ON_EACH_SIDE, page.number + 1))
             else:
-                page_range.extend(range(0, page.number + 1))
+                page_range.extend(range(page.number + 1))
             if page.number < (paginator.num_pages - ON_EACH_SIDE - ON_ENDS - 1):
                 page_range.extend(range(page.number + 1, page.number + ON_EACH_SIDE + 1))
                 page_range.append(DOT)
@@ -109,28 +121,35 @@ def _pagination(page, current_pagination, paginates_by=[], get_params={}):
     }
 
 
-def pagination(page, current_pagination, paginates_by=[], get_params={}):
+def pagination(page, current_pagination, paginates_by=None, get_params=None):
     return _pagination(page, current_pagination, paginates_by, get_params)
+
+
 pagination = register.inclusion_tag('django_stachoutils/pagination.html')(pagination)
 
 
-def pagination_bootstrap(page, current_pagination, paginates_by=[], get_params={}):
+def pagination_bootstrap(page, current_pagination, paginates_by=None, get_params=None):
     return _pagination(page, current_pagination, paginates_by, get_params)
+
+
 pagination_bootstrap = register.inclusion_tag('django_stachoutils/pagination_bootstrap.html')(pagination_bootstrap)
 
 
 @register.filter
 def iconify(value):
     """Transforme un boolean en image."""
-    return mark_safe("<img src='%sdjango_stachoutils/img/icon-%s.gif' />" % (
-        settings.STATIC_URL, value and 'yes' or 'no'))
+    return mark_safe(
+        "<img src='%sdjango_stachoutils/img/icon-%s.gif' />" % (settings.STATIC_URL, value and 'yes' or 'no')
+    )
 
 
 @register.filter
 def processing(value):
     """Show a kind of alert if True."""
-    return mark_safe("<img src='%sdjango_stachoutils/img/%s' />" % (
-        settings.STATIC_URL, value and 'processing.png' or 'icon-yes.gif'))
+    return mark_safe(
+        "<img src='%sdjango_stachoutils/img/%s' />"
+        % (settings.STATIC_URL, value and 'processing.png' or 'icon-yes.gif')
+    )
 
 
 @register.filter
@@ -143,15 +162,15 @@ def default_if_newrecord(record, default):
 
 @register.filter
 def truncate(value, arg):
-    """ http://djangosnippets.org/snippets/163/ """
+    """http://djangosnippets.org/snippets/163/"""
     try:
         length = int(arg)
     except ValueError:
         return value
-    if not isinstance(value, basestring):
+    if not isinstance(value, str):
         value = str(value)
-    if (len(value) > length):
-        return value[:length] + "..."
+    if len(value) > length:
+        return value[:length] + '...'
     else:
         return value
 
@@ -167,7 +186,7 @@ def progressbar(value):
         progress = value[0]
         total = value[1]
         perc_completed = 0
-        label = "%s/%s" % (progress, total)
+        label = '%s/%s' % (progress, total)
         if total > 0:
             perc_completed = progress / total * 100  # FIXME with Integers.
 
@@ -179,14 +198,17 @@ def progressbar(value):
     if perc_completed == 100:
         color = '#BCEE68'
 
-    return mark_safe("""
+    return mark_safe(
+        """
         <div class="meter-wrap">
             <div class="meter-value" style="background-color: %s; width: %s%%;">
                 <div class="meter-text">
                     %s
                 </div>
             </div>
-        </div>""" % (color, perc_completed, label))
+        </div>"""
+        % (color, perc_completed, label)
+    )
 
 
 DOWN_STYLE = 'down'
@@ -203,11 +225,10 @@ def trend_class(value):
 
 @register.filter
 def current_filters(filters):
-    """HTML render of the active filters from a generic_list. """
+    """HTML render of the active filters from a generic_list."""
     # Selected filter, except 'All'.
     out = [(f[0], [choice[1] for choice in f[1] if choice[2]]) for f in filters]
-    return [mark_safe(u'%s: <strong>%s</strong>' % (k, v[0]))
-            for k, v in out if (v and v[0] != _("All"))]
+    return [mark_safe('%s: <strong>%s</strong>' % (k, v[0])) for k, v in out if (v and v[0] != _('All'))]
 
 
 # Générateur des lignes de tableaux d'index génériques.
@@ -215,10 +236,12 @@ def current_filters(filters):
 
 @register.simple_tag
 def table_header_tag(columns, current_url):
-    out = ['<th class="action-checkbox-column"> <input id="action-toggle" type="checkbox" style="display: inline;"></th>']
+    out = [
+        '<th class="action-checkbox-column"> <input id="action-toggle" type="checkbox" style="display: inline;"></th>'
+    ]
     get_params = urldecode(current_url)
     out += _table_header(columns, get_params)
-    return mark_safe(u' '.join(out))
+    return mark_safe(' '.join(out))
 
 
 def _table_header(columns, get_params, padding=0, sortable=True):
@@ -229,7 +252,7 @@ def _table_header(columns, get_params, padding=0, sortable=True):
             out += _table_header(c['columns'], _get_params, i, False)
         if 'label' in c:
             style = []
-            link = u'%s' % c['label']
+            link = '%s' % c['label']
             if sortable:
                 order_type = 'asc'
                 order_by = get_params.get(ORDER_BY_ATTR)
@@ -242,18 +265,22 @@ def _table_header(columns, get_params, padding=0, sortable=True):
                         style.append('descending')
                 _get_params.update({ORDER_BY_ATTR: i + padding, ORDER_TYPE_ATTR: order_type})
                 _get_params = sorted([(k, v) for k, v in _get_params.items()])
-                link = u'<a href="?%s">%s</a>' % (urlencode(_get_params), link)
-            out.append(u'<th%s>%s<input class="fieldname" type="hidden" value="%s"/></th>' % (
-                (style and ' class="%s"' % ' '.join(style) or ''), link, c['field']
-            ))
+                link = '<a href="?%s">%s</a>' % (urlencode(_get_params), link)
+            out.append(
+                '<th%s>%s<input class="fieldname" type="hidden" value="%s"/></th>'
+                % ((style and ' class="%s"' % ' '.join(style) or ''), link, c['field'])
+            )
     return out
 
 
 @register.simple_tag
 def table_row_tag(columns, instance):
-    out = ['<td class="pk"><input type="checkbox" name="_selected_action" value="%d" class="action-select"></td>' % instance.pk]
+    out = [
+        '<td class="pk"><input type="checkbox" name="_selected_action" value="%d" class="action-select"></td>'
+        % instance.pk
+    ]
     out += _table_row(columns, instance)
-    return mark_safe(u' '.join(out))
+    return mark_safe(' '.join(out))
 
 
 def _table_row(columns, instance):
@@ -284,20 +311,20 @@ def _table_row(columns, instance):
                     for tag in c['tags']:
                         value = tag(value)
                 if value and 'link' in c:
-                    href, title, a_style = "", "", ""
+                    href, title, a_style = '', '', ''
                     if 'href' in c['link']:
                         href = getattr(instance, c['link']['href'])()
                     if 'title' in c['link']:
                         title = getattr(instance, c['link']['title'])()
                     if 'style' in c['link']:
-                        a_style = ' class="%s"' % c["link"]["style"]
-                    value = u'<a%s title="%s" href="%s">%s</a>' % (a_style, title, href, value)
+                        a_style = ' class="%s"' % c['link']['style']
+                    value = '<a%s title="%s" href="%s">%s</a>' % (a_style, title, href, value)
                 if c.get('editable'):
                     style.append('editable')
-                t = (value and value or '-')
+                t = value and value or '-'
                 if c.get('filters') and t != '-':
-                    t = Template(u'{{ value%s }}' % get_template_filters(c['filters'])).render(Context({'value': t}))
-                out.append(u'<td class="%s">%s</td>' % (u' '.join(style), t))
+                    t = Template('{{ value%s }}' % get_template_filters(c['filters'])).render(Context({'value': t}))
+                out.append('<td class="%s">%s</td>' % (' '.join(style), t))
     return out
 
 
@@ -316,10 +343,10 @@ def get_template_filters(filters):
     t = []
     for f in filters:
         if len(f) < 2:
-            t.append(u'|%s' % f[0])
+            t.append('|%s' % f[0])
         else:
-            t.append(u'|%s:"%s"' % (f[0], f[1]))
-    return u''.join(t)
+            t.append('|%s:"%s"' % (f[0], f[1]))
+    return ''.join(t)
 
 
 ## Inline-extras ##
@@ -330,7 +357,7 @@ def inline_visible(inlines_visibles, inline_name, current_instance_number):
     current_instance_number = str(current_instance_number)
     if inline_name in inlines_visibles:
         visible = False
-        visibles = inlines_visibles[inline_name].split(",")
+        visibles = inlines_visibles[inline_name].split(',')
         if current_instance_number in visibles:
             visible = True
     return visible
@@ -338,15 +365,15 @@ def inline_visible(inlines_visibles, inline_name, current_instance_number):
 
 @register.simple_tag
 def inline_display_class(inlines_visibles, inline_name, current_instance_number):
-    out = ""
+    out = ''
     if not inline_visible(inlines_visibles, inline_name, current_instance_number):
-        out = "closed"
+        out = 'closed'
     return mark_safe(out)
 
 
 @register.simple_tag
 def inline_display_style(inlines_visibles, inline_name, current_instance_number):
-    out = ""
+    out = ''
     if not inline_visible(inlines_visibles, inline_name, current_instance_number):
-        out = "display: none;"
+        out = 'display: none;'
     return mark_safe(out)
