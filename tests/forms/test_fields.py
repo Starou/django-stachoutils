@@ -78,8 +78,10 @@ class FieldsTest(TestCase):
             with open(os.path.join(old_media_root, '1st_Saab_9-3_SE.jpg'), mode='rb') as f:
                 self.h1.photo.save('some pic', ImageFile(f))
             form = PersonForm({'name': 'Stan', 'lastname': 'Guerra', 'gender': 'male', 'house': self.h1.pk})
+            html = form.as_table()
+            self.assertIn('.jpg" width="120"', html)
             self.assertHTMLEqual(
-                form.as_table(),
+                html,
                 """
                 <tr>
                   <th>
@@ -108,7 +110,7 @@ class FieldsTest(TestCase):
                         <span class="delete" title="Vider l'emplacement"></span>
                         <div class="droppable">
                           <div class="draggable">
-                            <img src="{}cache/5c/32/5c32672a29e276012198cf7aaf2e5f60.jpg"width="120" height="58">
+                            <img src="{}cache/5c/32/5c32672a29e276012198cf7aaf2e5f60.jpg" width="120" height="58">
                           </div>
                         </div>
                       </div>
