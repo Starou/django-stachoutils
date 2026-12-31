@@ -141,7 +141,7 @@ class ImageDroppableHiddenInput(forms.HiddenInput):
         else:
             t = Template(
                 '{% load thumbnail %}{% thumbnail img_field "120" as im %}<img src="{{ im.url }}"'
-                'width="{{ im.width }}" height="{{ im.height }}">{% endthumbnail %}'
+                ' width="{{ im.width }}" height="{{ im.height }}">{% endthumbnail %}'
             )
             d = {'img_field': image_field}
             return mark_safe(t.render(Context(d)))
